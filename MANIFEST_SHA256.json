@@ -1,0 +1,104 @@
+{
+  "project": "Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2]",
+  "author": "H. Pavliuk (Hryhorii Pavliuk)",
+  "orcid": "0009-0000-0899-3463",
+  "license": "CC-BY-4.0",
+  "files": {
+    "engine1_su3_characters_tomboulis_rg/verify_su3_character_tomboulis_rg.py": {
+      "bytes": 32083,
+      "sha256": "33e2985b4751b1117cef9074200ee381125d65381d12b39045903153df4e8ee5"
+    },
+    "engine1_su3_characters_tomboulis_rg/results_engine1_su3_tomboulis_rg.json": {
+      "bytes": 28330,
+      "sha256": "caf286d05220e82ac2767d8569abfd242dadb76a0a86cc74a152e5f34fe6a5e8"
+    },
+    "engine1_su3_characters_tomboulis_rg/fig_engine1_su3_tomboulis_rg.png": {
+      "bytes": 424947,
+      "sha256": "ad500dbbc4c6fd60061460139f2a1f0902cc3824094e1bbf2c2630af35b924af"
+    },
+    "engine2_balaban_kp_matching_bounds/verify_balaban_kp_matching_bounds.py": {
+      "bytes": 26578,
+      "sha256": "15e621b4c4548513e38fd9432a14a9633b3359906721bbbf8113a1454bbb7501"
+    },
+    "engine2_balaban_kp_matching_bounds/results_engine2_balaban_kp_bounds.json": {
+      "bytes": 18177,
+      "sha256": "424217d8e67b0ef0f1d680958cfc18f5ee737fbe46a038c69a37b2c610fd376f"
+    },
+    "engine2_balaban_kp_matching_bounds/fig_engine2_balaban_kp_bounds.png": {
+      "bytes": 477612,
+      "sha256": "3820fcc57a581333be4960919e62595b19773f404e6066734c9cbd9ea1d8eaef"
+    },
+    "engine3_4d_su3_mc_fisher_zeros/verify_4d_su3_mc_crossover_zeros.py": {
+      "bytes": 35755,
+      "sha256": "3942b1d1ebcf2ce4dbcdf2af910c0614c92b98461073a62b36517fb3ea1ec74e"
+    },
+    "engine3_4d_su3_mc_fisher_zeros/results_engine3_4d_su3_mc_zeros.json": {
+      "bytes": 26522,
+      "sha256": "3bd363bfb8d006e20390f892e6021280515975a68df66fe10699048408a82c26"
+    },
+    "engine3_4d_su3_mc_fisher_zeros/fig_engine3_4d_su3_mc_zeros.png": {
+      "bytes": 474095,
+      "sha256": "cbe135e6d090516e8c9580adb13ec532ffff36cd65fa263ad9f474acba6b3444"
+    },
+    "engine4_quantum_su3_circuit/verify_quantum_su3_kogut_susskind.py": {
+      "bytes": 41931,
+      "sha256": "78221b16c22fb7c436b6a5d8dbf99f4789f5701f4c8b2800c4e64cc29b719062"
+    },
+    "engine4_quantum_su3_circuit/submit_ibm_quantum.py": {
+      "bytes": 3553,
+      "sha256": "967fefbf04f43a7106cf0ee5948c715a014d8324d0d16eb45513fb7fa9510c9d"
+    },
+    "engine4_quantum_su3_circuit/run_ibm_hardware_su3.py": {
+      "bytes": 28473,
+      "sha256": "b6ca415a45ddd89ecbf03c8559020ebc22b2cdd6d89ba8e6e4583e954c789b35"
+    },
+    "engine4_quantum_su3_circuit/run_ibm_boundary_states_5whys.py": {
+      "bytes": 30779,
+      "sha256": "5358883fb003a28126d32f52e0584d915334a3556d3a3edb710d7a116d474132"
+    },
+    "engine4_quantum_su3_circuit/su3_tfd_fisher_zeros_7q.qasm": {
+      "bytes": 13551,
+      "sha256": "848918d4bf98664b66fae5e38e15434d3db06c9948a8be53679ab59b1d93dae8"
+    },
+    "engine4_quantum_su3_circuit/results_engine4_quantum_su3_circuit.json": {
+      "bytes": 16099,
+      "sha256": "1f591669ce0678d1e742b1053c315609fda922115b924ab04a3b6ca87509fab6"
+    },
+    "engine4_quantum_su3_circuit/fig_engine4_quantum_su3_circuit.png": {
+      "bytes": 529057,
+      "sha256": "916f42c159b95697c23132410179809ef2ca72175aad6b738d80ab1b72084a5c"
+    },
+    "engine4_quantum_su3_circuit/results_ibm_hardware_su3.json": {
+      "bytes": 19531,
+      "sha256": "213cf33c123160f652569e9846200666693706e692599b137cc03ca78610f27c"
+    },
+    "engine4_quantum_su3_circuit/fig_ibm_hardware_su3.png": {
+      "bytes": 495552,
+      "sha256": "77f949f9114e423c06b104e6e9b4aaee0b865a81eda404d836f4b92afa69a48d"
+    },
+    "engine4_quantum_su3_circuit/results_ibm_boundary_5whys.json": {
+      "bytes": 16140,
+      "sha256": "2a7d4c4ecafab50216edfc4bc76819ff731ad2ab508e772f20b8aeab8aa67490"
+    },
+    "engine4_quantum_su3_circuit/fig_ibm_boundary_5whys.png": {
+      "bytes": 325047,
+      "sha256": "f6e253fc6aa3430e464a55f5eab3df700dcef390d1f732fe45ae615b6baf237f"
+    },
+    "paper/paper_core.py": {
+      "bytes": 14701,
+      "sha256": "a5374487921be346176c83e80102d391e7b86d5b86a9167dfe9bc50d42b1653a"
+    },
+    "paper/build_paper_en.py": {
+      "bytes": 91588,
+      "sha256": "9718f3453b85bddb135c4d3afd61d0e5ac4cbba2369e4c9ec049c2e615fcbdcf"
+    },
+    "paper/SU3_Balaban_Crossover_Lemma_EN.html": {
+      "bytes": 103015,
+      "sha256": "7ea6a7378a3555737a2bab903d286dd0b2ff09de45c0fb86cea2a5db0de5a9eb"
+    },
+    "paper/SU3_Balaban_Crossover_Lemma_EN.pdf": {
+      "bytes": 3745727,
+      "sha256": "e698993741ea9413627dd7bbfaeac62704ac1bbb312a417b51a42b756bb20342"
+    }
+  }
+}

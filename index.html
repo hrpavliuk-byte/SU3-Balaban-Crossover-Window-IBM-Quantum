@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2] — H. Pavliuk (2026)</title>
+<meta name="description" content="Constructive analysis of the 4D SU(3) Yang-Mills crossover window beta in [5.4, 6.2]: Balaban Peierls audit, 66-irrep Tomboulis RG, live 4^4/6^4 MC, and 156-qubit IBM Heron r2 Fisher-zero and boundary-state experiments by H. Pavliuk.">
+<meta name="citation_title" content="Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2]: Balaban Multiscale Matching, Tomboulis Character-Positive RG Flows, Complex-beta Fisher Zeros, and Spectral Mass Gap Bounds">
+<meta name="citation_author" content="Pavliuk, Hryhorii">
+<meta name="citation_author_orcid" content="0009-0000-0899-3463">
+<meta name="citation_publication_date" content="2026/11/30">
+<meta name="citation_language" content="en">
+<meta name="citation_pdf_url" content="https://hrpavliuk-byte.github.io/SU3-Balaban-Crossover-Window-IBM-Quantum/paper/SU3_Balaban_Crossover_Lemma_EN.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.24665738">
+<meta name="DC.identifier" content="https://doi.org/10.5281/zenodo.24665738">
+<meta name="DC.title" content="Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2]: Balaban Multiscale Matching, Tomboulis Character-Positive RG Flows, Complex-beta Fisher Zeros, and Spectral Mass Gap Bounds">
+<meta name="DC.creator" content="Pavliuk, Hryhorii (ORCID: 0009-0000-0899-3463)">
+<meta name="DC.date" content="2026-11-30">
+<meta name="DC.rights" content="CC-BY-4.0">
+<style>
+  body { font-family: Georgia, serif; max-width: 920px; margin: 32px auto; padding: 0 20px; color: #1a222b; line-height: 1.6; }
+  h1, h2 { color: #0d253f; }
+  .card { background: #f5f9fc; border: 1px solid #c6d6e6; border-left: 4px solid #1b4f72; padding: 14px 18px; border-radius: 4px; margin: 16px 0; }
+  a { color: #1b4f72; text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; font-family: "Segoe UI", Arial, sans-serif; font-size: 0.9rem; margin: 14px 0; }
+  th, td { border: 1px solid #c5d4e2; padding: 6px 8px; text-align: left; }
+  th { background: #102a43; color: #fff; }
+  footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #dce6f0; font-size: 0.88rem; color: #486581; }
+</style>
+</head>
+<body>
+  <h1>Constructive Analysis of the 4D <em>SU</em>(3) Yang&ndash;Mills Crossover Window &beta; &isin; [5.4, 6.2]</h1>
+  <p>
+    <strong>Author:</strong> H. Pavliuk (Hryhorii Pavliuk), Independent Researcher &middot;
+    <strong>ORCID:</strong> <a href="https://orcid.org/0009-0000-0899-3463">0009-0000-0899-3463</a> &middot;
+    <strong>Concept DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24665738">10.5281/zenodo.24665738</a> &middot;
+    <strong>License:</strong> CC-BY-4.0
+  </p>
+  <div class="card">
+    <strong>Full Manuscript &amp; Archive:</strong>
+    <a href="paper/SU3_Balaban_Crossover_Lemma_EN.pdf">Download PDF (16 pp.)</a> &middot;
+    <a href="paper/SU3_Balaban_Crossover_Lemma_EN.html">Read Online HTML</a> &middot;
+    <a href="https://doi.org/10.5281/zenodo.24665738">Zenodo Archive (Concept DOI)</a> &middot;
+    <a href="https://github.com/hrpavliuk-byte/SU3-Balaban-Crossover-Window-IBM-Quantum">GitHub Code &amp; IBM QPU Data</a>
+  </div>
+  <h2>Key Verified Benchmarks</h2>
+  <table>
+    <tr><th>Metric</th><th>Verified Value</th><th>Status</th></tr>
+    <tr><td>66-irrep Weyl orthonormality / 50-digit Bars&ndash;Green</td><td>1.11e-15 / 1.52e-16</td><td>[THEOREM]</td></tr>
+    <tr><td>Exact IR Koteck&yacute;&ndash;Preiss radius (4D Wilson)</td><td>&beta;<sub>KP</sub> = 1.252 (&sigma;a<sup>2</sup> &ge; 2.568)</td><td>[THEOREM]</td></tr>
+    <tr><td>Raw 1-plaquette Balaban Peierls vs. super-cell &amp; VCWG floor</td><td>&beta;<sub>1</sub>=34.34 [NO-GO]; &beta;<sub>3</sub>=3.82; &beta;(r<sub>0</sub>)=38.97</td><td>[NO-GO] / [DERIVED]</td></tr>
+    <tr><td>Two-sided spectral mass gap (G<sub>N</sub> &rarr; 0)</td><td>2&radic;&pi;&radic;&sigma; = 1.560&ndash;1.687 GeV (&part;&Delta;/&part;G<sub>N</sub> &equiv; 0)</td><td>[THEOREM]</td></tr>
+    <tr><td>Live 4D MC FSS (4<sup>4</sup> vs 6<sup>4</sup>) &amp; Fisher zero</td><td>C<sub>V</sub>(6<sup>4</sup>)/C<sub>V</sub>(4<sup>4</sup>) = 0.59 &ll; 5.06; Im &beta;<sub>0</sub>(6<sup>4</sup>) = 0.124 &gt; 0</td><td>[NUMERICAL-MC]</td></tr>
+    <tr><td>Quantum 7-qubit TFD Fisher-zero circuit (OpenQASM 3.0)</td><td>6q min &Delta; = 2.52; 7q Trotter err = 0.0098 (0 sign problem)</td><td>[QUANTUM-SIM]</td></tr>
+    <tr><td>Live 156q IBM Heron r2 (<code>ibm_marrakesh</code>) Jobs</td><td><code>dc6bg2inj2vs73dmir8g</code> (Fisher zero &tau;<sub>I</sub>=1.180, RMS 0.0457); <code>dc6bj1lhdvas73bs7l70</code> (Boundaries RMS 0.0195&ndash;0.0441)</td><td>[IBM-HARDWARE]</td></tr>
+    <tr><td>Residual continuum lemma &Lscr;<sub>cross</sub> (a &rarr; 0 only)</td><td>Uniform-in-L analytic bound Im &beta;<sub>n</sub>(L) &ge; &delta;<sub>&infin;</sub> &gt; 0 on [5.4, 6.2]</td><td>[OPEN]</td></tr>
+  </table>
+  <h2>Companion Permanent Concept DOIs</h2>
+  <ul>
+    <li><a href="https://doi.org/10.5281/zenodo.24315867">10.5281/zenodo.24315867</a> &mdash; Constructive Loop-Space Measure &amp; Spectral Mass Gap for 4D <em>SU</em>(3) on &#x211D;<sup>4</sup></li>
+    <li><a href="https://doi.org/10.5281/zenodo.24500936">10.5281/zenodo.24500936</a> &mdash; Mass Spectrum of 4D <em>SU</em>(3) Gauge Theory on Voronoi&ndash;Delaunay Complexes</li>
+    <li><a href="https://doi.org/10.5281/zenodo.24226129">10.5281/zenodo.24226129</a> &mdash; Unified Phase Dynamics of Feynman Path Contours (Core Monograph)</li>
+  </ul>
+  <footer>
+    &copy; 2026 H. Pavliuk (ORCID: 0009-0000-0899-3463) &middot; Permanent Concept DOI: <a href="https://doi.org/10.5281/zenodo.24665738">10.5281/zenodo.24665738</a> &middot; Licensed under CC-BY-4.0
+  </footer>
+</body>
+</html>

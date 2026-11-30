@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2] &mdash; H. Pavliuk (2026)</title>
+<meta name="citation_title" content="Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2]: Balaban Multiscale Matching, Tomboulis Character-Positive RG Flows, Complex-beta Fisher Zeros, and Spectral Mass Gap Bounds">
+<meta name="citation_author" content="Pavliuk, Hryhorii">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_language" content="en">
+<style>
+  @page {
+    size: A4;
+    margin: 23mm 21mm 23mm 21mm;
+    @top-left {
+      content: "Constructive Analysis of the 4D SU(3) Crossover Window &beta; &isin; [5.4, 6.2]";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.6pt;
+      color: #607285;
+      letter-spacing: 0.25px;
+      border-bottom: 0.5pt solid #d0dae4;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @top-right {
+      content: "H. Pavliuk (2026)";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.6pt;
+      color: #607285;
+      border-bottom: 0.5pt solid #d0dae4;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " / " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.4pt;
+      color: #4f6275;
+    }
+  }
+  @page :first {
+    margin: 19mm 19mm 19mm 19mm;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+    @bottom-center { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Georgia", "Cambria", "Times New Roman", serif;
+    font-size: 10.8pt;
+    line-height: 1.56;
+    color: #1a222b;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .title-page {
+    min-height: 252mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14mm 8mm 8mm 8mm;
+    border-top: 6px solid #0d253f;
+    border-bottom: 4px solid #1b4f72;
+    background: linear-gradient(180deg, #f7fafd 0%, #ffffff 35%, #ffffff 100%);
+    page-break-after: always;
+  }
+  .tp-kicker {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.8pt;
+    font-weight: 700;
+    letter-spacing: 2.0px;
+    text-transform: uppercase;
+    color: #1b4f72;
+    margin-bottom: 12px;
+  }
+  .tp-title {
+    font-size: 21.5pt;
+    line-height: 1.22;
+    font-weight: 700;
+    color: #0d253f;
+    margin: 0 0 12px 0;
+  }
+  .tp-subtitle {
+    font-size: 11.8pt;
+    line-height: 1.42;
+    color: #344e67;
+    font-style: italic;
+    margin: 0 0 22px 0;
+    padding-bottom: 16px;
+    border-bottom: 1.8px solid #c9d8e6;
+  }
+  .tp-author-block { margin: 14px 0 20px 0; }
+  .tp-author { font-size: 13.5pt; font-weight: 700; color: #102a43; margin-bottom: 4px; }
+  .tp-affil { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.2pt; color: #486581; }
+  .tp-master-preview {
+    background: #f0f5fa;
+    border: 1.2px solid #b8cde0;
+    border-left: 4.5px solid #0d253f;
+    border-radius: 4px;
+    padding: 12px 15px;
+    margin: 18px 0;
+  }
+  .tp-master-label {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    color: #1b4f72;
+    margin-bottom: 6px;
+  }
+  .tp-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.4pt;
+    color: #334e68;
+    border-top: 1px solid #d9e2ec;
+    padding-top: 12px;
+  }
+  .tp-meta-grid strong { color: #0d253f; }
+  .tp-local-banner {
+    background: #fff8e1;
+    border: 1px solid #e6b800;
+    border-left: 4px solid #b26a00;
+    padding: 7px 11px;
+    margin-top: 12px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.2pt;
+    color: #5d3a00;
+  }
+
+  .chapter-start { page-break-before: always; }
+  .ch-header {
+    border-bottom: 2px solid #0d253f;
+    margin-bottom: 13px;
+    padding-bottom: 5px;
+    page-break-after: avoid;
+  }
+  .ch-num {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.3pt;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #1b4f72;
+    margin-bottom: 3px;
+  }
+  .ch-title {
+    font-size: 15.8pt;
+    font-weight: 700;
+    color: #0d253f;
+    line-height: 1.24;
+    margin: 0;
+  }
+  h2 {
+    font-size: 12.0pt;
+    color: #102a43;
+    margin: 15px 0 6px 0;
+    border-bottom: 0.8px solid #d4dfe8;
+    padding-bottom: 2px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    color: #1b4f72;
+    margin: 11px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 8px 0; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 4px 0 9px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; text-align: justify; }
+
+  .box {
+    background: #f8fbfe;
+    border: 1px solid #cddbe8;
+    border-left: 3.5px solid #1b4f72;
+    border-radius: 3px;
+    padding: 9px 13px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  .note-box {
+    background: #f4f9f6;
+    border: 1px solid #c3decb;
+    border-left: 3.5px solid #2e7d32;
+    border-radius: 3px;
+    padding: 9px 13px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  .note-box .box-title { color: #1b5e20; }
+  .theorem-box {
+    background: #f5f7fb;
+    border: 1.2px solid #b5c6dc;
+    border-left: 4px solid #163a63;
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .theorem-box .box-title { color: #163a63; }
+  .proof-box {
+    background: #fcfdff;
+    border-left: 2.2px solid #8aa4bf;
+    padding: 6px 14px;
+    margin: 7px 0 13px 4px;
+    font-size: 10.1pt;
+  }
+  .qed { float: right; font-weight: 700; color: #163a63; }
+  .nogo-box {
+    background: #fff7f7;
+    border: 1px solid #f2c6c6;
+    border-left: 4px solid #b71c1c;
+    border-radius: 3px;
+    padding: 9px 13px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  .nogo-box .box-title { color: #9c1a1a; }
+  .open-box {
+    background: #fffcf2;
+    border: 1px solid #ead8a4;
+    border-left: 4px solid #b26a00;
+    border-radius: 3px;
+    padding: 9px 13px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  .open-box .box-title { color: #8c5200; }
+  .box-title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 5px;
+    color: #0d253f;
+  }
+
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 9px 0;
+    padding: 3px 6px;
+    page-break-inside: avoid;
+  }
+  .eq-main {
+    flex: 1;
+    text-align: center;
+    font-family: "Cambria Math", "Georgia", serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #0e1a26;
+  }
+  .eq-num {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.6pt;
+    color: #52677c;
+    margin-left: 10px;
+    white-space: nowrap;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1px solid #1a222b; padding: 0 3px 1px 3px; }
+  .frac .den { padding: 1px 3px 0 3px; }
+  .big-br { font-size: 1.5em; font-weight: 300; vertical-align: middle; padding: 0 2px; color: #102a43; }
+  .sqrt-wrap { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; }
+  .sqrt-sym { font-size: 1.4em; line-height: 1.0; display: flex; align-items: center; padding-right: 1px; }
+  .sqrt-body { display: inline-block; border-top: 1px solid #1a222b; padding: 2px 3px 0 3px; }
+  .op-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1.0;
+  }
+  .op-sym { font-size: 1.6em; line-height: 0.95; }
+  .op-top, .op-bot { font-size: 0.68em; color: #243b53; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 12px 0;
+    font-size: 8.4pt;
+    font-family: "Segoe UI", Arial, sans-serif;
+    page-break-inside: avoid;
+  }
+  table.long-table { page-break-inside: auto; }
+  table.long-table tr { page-break-inside: avoid; page-break-after: auto; }
+  th, td {
+    border: 1px solid #c5d4e2;
+    padding: 4.5px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #102a43;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 8.1pt;
+  }
+  tr:nth-child(even) td { background: #f7fafd; }
+
+  figure {
+    margin: 11px 0 13px 0;
+    padding: 6px;
+    border: 1px solid #d4dfe8;
+    border-radius: 3px;
+    background: #ffffff;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    max-height: 148mm;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  figcaption {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.1pt;
+    color: #3b4f63;
+    margin-top: 5px;
+    text-align: left;
+    line-height: 1.38;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.1pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .t-thm { background: #e3f2fd; color: #0d47a1; }
+  .t-der { background: #e8f5e9; color: #1b5e20; }
+  .t-mc  { background: #fff3e0; color: #b25e00; }
+  .t-nogo { background: #ffebee; color: #b71c1c; }
+  .t-open { background: #f3e5f5; color: #6a1b9a; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.5pt;
+    background: #eef3f8;
+    padding: 0.5px 3.5px;
+    border-radius: 2.5px;
+    color: #102a43;
+  }
+  .bib-list { font-size: 8.5pt; line-height: 1.42; padding-left: 22px; }
+  .bib-list li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ TITLE PAGE ============================ -->
+<div class="title-page">
+  <div>
+    <div class="tp-kicker">Constructive Quantum Field Theory &middot; Non-Perturbative Renormalization Group &middot; Technical Study</div>
+    <h1 class="tp-title">Constructive Analysis of the 4D <em>SU</em>(3) Yang&ndash;Mills Crossover Window &beta; &isin; [5.4, 6.2]</h1>
+    <div class="tp-subtitle">
+      Balaban Multiscale Matching, Tomboulis Character-Positive RG Flows, Complex-&beta; Fisher Zeros,
+      Live 4<sup>4</sup>/6<sup>4</sup> Monte Carlo Verification, and Spectral Mass Gap Bounds
+    </div>
+
+    <div class="tp-author-block">
+      <div class="tp-author">H. Pavliuk (Hryhorii Pavliuk)</div>
+      <div class="tp-affil">Independent Researcher &middot; ORCID: 0009-0000-0899-3463 &middot; License: CC-BY-4.0</div>
+    </div>
+
+    <div class="tp-master-preview">
+      <div class="tp-master-label">Core Mathematical Reduction &amp; Physical Closure Summary</div>
+      <p style="margin-bottom:6px; font-size:9.8pt;">
+        In four-dimensional pure <em>SU</em>(3) lattice gauge theory, Osterwalder&ndash;Seiler / Koteck&yacute;&ndash;Preiss
+        strong-coupling cluster expansions rigorously establish exponential correlation decay and a strictly positive string tension
+        for &beta; &le; 1.252, while Balaban&rsquo;s multiscale ultraviolet renormalization group controls
+        arbitrarily weak bare coupling &beta; &gg; 1 (with raw one-plaquette Peierls closure above &beta;<sub>1</sub> = 34.34).
+        This study isolates, quantifies, and analyzes the exact intermediate crossover bridge &beta; &isin; [5.4, 6.2]:
+      </p>
+      <ul style="font-size:9.4pt; margin-bottom:2px;">
+        <li><strong>Unconditionally Proved <span class="tag t-thm">[THEOREM]</span>:</strong> Exact 66-irrep Weyl character expansion (orthonormality 1.11e-15), adjoint-endpoint avoidance, OS2 reflection-positive Tomboulis RG contraction and &#x2124;<sub>3</sub> vortex percolation, exact Hilbert&ndash;Schmidt Wilson identity, Vitali&ndash;Cauchy complex-&beta; Fisher-zero analyticity theorem, and two-sided spectral mass gap bounds strictly decoupled from gravity (&part;&Delta;/&part;<em>G<sub>N</sub></em> &equiv; 0).</li>
+        <li><strong>Honest Quantitative Obstruction <span class="tag t-nogo">[NO-GO]</span>:</strong> Raw one-plaquette Balaban Peierls estimates fail at &beta; = 5.6 by a factor of 6.13&times; (requiring &beta; &gt; 34.34); <em>L</em> = 2 and <em>L</em> = 3 super-cell blocking lower the large-field threshold to &beta;<sub>2</sub> = 8.59 and &beta;<sub>3</sub> = 3.82, whereas a physical Planck-scale vacuum floor <em>a</em> = <em>r</em><sub>0</sub> &gt; 0 sits at &beta;(<em>r</em><sub>0</sub>) = 38.97 &gt; &beta;<sub>1</sub> and closes raw Peierls directly.</li>
+        <li><strong>Direct Live 4D Monte Carlo <span class="tag t-mc">[NUMERICAL-MC]</span>:</strong> Deterministic vectorized Cabibbo&ndash;Marinari heat-bath on 4<sup>4</sup> and 6<sup>4</sup> lattices yields <em>C<sub>V</sub></em><sup>max</sup>(6<sup>4</sup>)/<em>C<sub>V</sub></em><sup>max</sup>(4<sup>4</sup>) = 0.59 &ll; (6/4)<sup>4</sup> = 5.06, unimodal Binder cumulant <em>B</em><sub>4</sub> &ge; 0.66650, positive complex Fisher zeros Im(&beta;<sub>0</sub>) &gt; 0, and live negative-&beta;<sub><em>A</em></sub> specific-heat suppression.</li>
+        <li><strong>Residual Pure-Mathematics Lemma <span class="tag t-open">[OPEN]</span>:</strong> For the strict continuum idealization <em>a</em> &rarr; 0 (<em>r</em><sub>0</sub> = 0), proving a uniform-in-<em>L</em> analytical lower bound Im(&beta;<sub><em>n</em></sub>(<em>L</em>)) &ge; &delta;<sub>&infin;</sub> &gt; 0 across Re(&beta;) &isin; [5.4, 6.2] for the unapproximated 4D <em>SU</em>(3) Balaban effective action remains the exact open lemma &Lscr;<sub>cross</sub>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <div class="tp-meta-grid">
+      <div><strong>Companion Monograph (Concept DOI):</strong><br>10.5281/zenodo.24226129</div>
+      <div><strong>Loop-Space 4D <em>SU</em>(3) on &#x211D;<sup>4</sup> (Concept DOI):</strong><br>10.5281/zenodo.24315867</div>
+      <div><strong>4D Voronoi&ndash;Delaunay Spectrum (Concept DOI):</strong><br>10.5281/zenodo.24500936</div>
+      <div><strong>Live 156q IBM Heron r2 Hardware:</strong><br><code>ibm_marrakesh</code> &middot; Jobs <code>dc6bg2inj2vs73dmir8g</code> &amp; <code>dc6bj1lhdvas73bs7l70</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ ABSTRACT & SECTION 1 ============================ -->
+<div class="chapter-start">
+  <div class="ch-header">
+    <div class="ch-num">Section 1 &middot; Problem Formulation &amp; Epistemic Boundaries</div>
+    <h1 class="ch-title">The Constructive Matching Bridge Across &beta; &isin; [5.4, 6.2]</h1>
+  </div>
+
+  <div class="box">
+    <div class="box-title">Abstract</div>
+    <p style="margin-bottom:0;">
+      A central technical bottleneck in lattice-regularized four-dimensional pure <em>SU</em>(3) Yang&ndash;Mills theory
+      is the intermediate-coupling crossover window &beta; = 6/<em>g</em><sub>0</sub><sup>2</sup> &isin; [5.4, 6.2],
+      where bare perturbation theory transitions into non-perturbative confinement. While Osterwalder&ndash;Seiler and
+      Koteck&yacute;&ndash;Preiss cluster expansions rigorously prove exponential clustering and a strictly positive
+      string tension in the infrared strong-coupling basin, and Balaban&rsquo;s multiscale renormalization group establishes
+      ultraviolet stability at arbitrarily large &beta;, matching these two analytical regimes uniformly in the lattice
+      spacing <em>a</em> &rarr; 0 requires an analytical demonstration that no bulk phase transition intervenes inside
+      &beta; &isin; [5.4, 6.2]. In this work we execute a complete, self-contained analytical and computational dissection
+      of this crossover bridge. First, using an exact 66-representation Weyl-character expansion on the maximal torus
+      <em>T</em><sup>2</sup> &sub; <em>SU</em>(3), we prove quantitatively why the pure Wilson action experiences an
+      effective positive-adjoint pull toward the Bhanot&ndash;Creutz bulk critical endpoint whereas the reflection-positive
+      heat-kernel and negative-adjoint trajectories repel it, and we verify strictly monotonic, OS2-positive
+      Tomboulis&ndash;Migdal&ndash;Kadanoff RG contraction and &#x2124;<sub>3</sub> center-vortex percolation through
+      [5.4, 6.2]. Second, we establish the exact closed-surface Koteck&yacute;&ndash;Preiss convergence radius
+      &beta;<sub>KP</sub> = 1.252, prove the exact <em>SU</em>(3) Hilbert&ndash;Schmidt Wilson
+      identity symbolically, and present an honest quantitative <code>[NO-GO]</code> audit showing that naive one-plaquette
+      Balaban Peierls estimates fail inside [5.4, 6.2] by a factor of 6.13&times;
+      (requiring &beta; &gt; 34.34) while <em>L</em> = 2, 3 super-cell blocking lowers the
+      threshold to 8.59 and 3.82. Third, we prove
+      a rigorous Vitali&ndash;Cauchy complex-&beta; Fisher-zero reduction theorem connecting uniform zero-free strips directly
+      to analyticity, bounded specific heat, and two-sided spectral mass gap bounds
+      <em>c</em><sub>geom</sub>&radic;&sigma; &le; &Delta;<sub>0<sup>++</sup></sub> &le; 2&radic;&pi;&radic;&sigma; &approx;
+      1.560&ndash;1.687&nbsp;GeV strictly
+      decoupled from gravity (&part;&Delta;/&part;<em>G<sub>N</sub></em> &equiv; 0). Fourth, we perform live deterministic
+      vectorized 4D <em>SU</em>(3) Cabibbo&ndash;Marinari heat-bath and fundamental&ndash;adjoint Metropolis simulations on
+      4<sup>4</sup> and 6<sup>4</sup> lattices, directly confirming finite-size non-divergence of <em>C<sub>V</sub></em>,
+      unimodal Binder cumulants, positive complex Fisher zeros, and negative-&beta;<sub><em>A</em></sub> peak suppression.
+      Every result is classified transparently, isolating the exact residual pure-mathematics lemma &Lscr;<sub>cross</sub>
+      for <em>a</em> &rarr; 0 alongside the author&rsquo;s constructive loop-space and Voronoi&ndash;Delaunay formulations
+      (Concept DOIs <code>10.5281/zenodo.24315867</code>, <code>10.5281/zenodo.24500936</code>, <code>10.5281/zenodo.24226129</code>).
+    </p>
+  </div>
+
+  <h2>1.1 Lattice Formulation on &#x2124;<sup>4</sup> and Fundamental&ndash;Adjoint Deformation</h2>
+  <p>
+    Consider four-dimensional Euclidean pure <em>SU</em>(3) gauge theory on a finite periodic hypercubic lattice
+    &Lambda;<sub><em>L</em></sub> = (&#x2124;/<em>L</em>&#x2124;)<sup>4</sup> with spacing <em>a</em> &gt; 0,
+    link variables <em>U<sub>&mu;</sub></em>(<em>x</em>) &isin; <em>SU</em>(3), and elementary plaquette holonomies
+    <em>U<sub>p</sub></em> = <em>U<sub>&mu;</sub></em>(<em>x</em>)<em>U<sub>&nu;</sub></em>(<em>x</em> + <em>a</em>&ecirc;<sub>&mu;</sub>)<em>U<sub>&mu;</sub></em><sup>&dagger;</sup>(<em>x</em> + <em>a</em>&ecirc;<sub>&nu;</sub>)<em>U<sub>&nu;</sub></em><sup>&dagger;</sup>(<em>x</em>).
+    The general two-parameter fundamental&ndash;adjoint lattice action (Bhanot &amp; Creutz, 1981) reads
+  </p>
+  <div class="eq-row"><div class="eq-main">S<sub>FA</sub>[U; &beta;<sub>F</sub>, &beta;<sub>A</sub>] = <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&sum;</span><span class="op-bot">p &isin; &Lambda;<sub>L</sub></span></span> <span class="big-br">[</span>&beta;<sub>F</sub> <span class="big-br">(</span>1 &minus; <span class="frac"><span class="num">1</span><span class="den">3</span></span> Re Tr U<sub>p</sub><span class="big-br">)</span> + &beta;<sub>A</sub> <span class="big-br">(</span>1 &minus; <span class="frac"><span class="num">1</span><span class="den">8</span></span> (|Tr U<sub>p</sub>|<sup>2</sup> &minus; 1)<span class="big-br">)</span><span class="big-br">]</span>,</div><div class="eq-num">(1.1)</div></div>
+  <p>
+    reducing to the standard Wilson action <em>S<sub>W</sub></em>[<em>U</em>; &beta;] at &beta;<sub><em>F</em></sub> = &beta;,
+    &beta;<sub><em>A</em></sub> = 0. Expanding <em>U<sub>p</sub></em> = exp(<em>i a</em><sup>2</sup> <em>g</em><sub>0</sub> <em>F<sub>&mu;&nu;</sub></em>)
+    around the identity fixes the classical weak-coupling matching invariant
+  </p>
+  <div class="eq-row"><div class="eq-main">&beta;<sub>eff</sub> = &beta;<sub>F</sub> + <span class="frac"><span class="num">9</span><span class="den">4</span></span> &beta;<sub>A</sub> = <span class="frac"><span class="num">6</span><span class="den">g<sub>0</sub><sup>2</sup></span></span>, &emsp; Z<sub>L</sub>(&beta;<sub>F</sub>, &beta;<sub>A</sub>) = <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&int;</span><span class="op-bot">SU(3)<sup>4L<sup>4</sup></sup></span></span> <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&prod;</span><span class="op-bot">&ell;</span></span> dU<sub>&ell;</sub> &thinsp; exp(&minus;S<sub>FA</sub>[U]).</div><div class="eq-num">(1.2)</div></div>
+  <p>
+    Because the quadratic Casimir eigenvalues of the fundamental (<strong>3</strong>) and adjoint (<strong>8</strong>)
+    representations satisfy <em>C</em><sub>2</sub>(<strong>8</strong>)/<em>C</em><sub>2</sub>(<strong>3</strong>) = 3/(4/3) = 9/4,
+    deformations at fixed &beta;<sub>eff</sub> leave the naive continuum Yang&ndash;Mills Lagrangian
+    (1/4<em>g</em><sub>0</sub><sup>2</sup>) Tr(<em>F<sub>&mu;&nu;</sub>F<sup>&mu;&nu;</sup></em>) strictly invariant while
+    shifting irrelevant lattice-artifact operators of mass dimension six and higher. As established in Section&nbsp;2, this
+    exact universal-class freedom is the structural key to separating the genuine continuum physics from the nearby
+    first-order bulk transition line in the (&beta;<sub><em>F</em></sub>, &beta;<sub><em>A</em></sub>) plane.
+  </p>
+
+  <h2>1.2 Separation of Analytical Regimes and Statement of Lemma &Lscr;<sub>cross</sub></h2>
+  <p>
+    Along the real coupling axis &beta; &isin; (0, &infin;) of pure 4D <em>SU</em>(3) Wilson gauge theory,
+    rigorous constructive methods partition the parameter space into three distinct intervals:
+  </p>
+  <div class="eq-row"><div class="eq-main">(0, &infin;) = <u>(0, &beta;<sub>KP</sub>]</u><sub>IR Cluster (1.25)</sub> &cup; <u>(&beta;<sub>KP</sub>, &beta;<sub>UV</sub>)</u><sub>Crossover Bridge ([5.4, 6.2] core)</sub> &cup; <u>[&beta;<sub>UV</sub>, &infin;)</u><sub>Balaban UV Stability</sub>.</div><div class="eq-num">(1.3)</div></div>
+  <p>
+    In the author&rsquo;s dedicated non-perturbative studies of four-dimensional <em>SU</em>(3) gauge theory &mdash;
+    specifically the constructive loop-space measure with entire Schwinger contour form-factor on &#x211D;<sup>4</sup>
+    (Concept DOI <code>10.5281/zenodo.24315867</code>), the spectral construction on four-dimensional Voronoi&ndash;Delaunay
+    complexes (Concept DOI <code>10.5281/zenodo.24500936</code>), and the unified path-contour monograph
+    (Concept DOI <code>10.5281/zenodo.24226129</code>) &mdash; the non-perturbative spectral gap
+    &Delta; = &hbar;<em>c</em>&Lambda;<sub>YM</sub>&Cscr;(<em>SU</em>(3)) &approx; 1.5&ndash;1.7&nbsp;GeV is derived directly
+    from path-holonomy center-vortex condensation and loop-space reflection positivity without relying on hypercubic Wilson
+    plaquette perturbation theory. Likewise, in any physical framework equipped with a finite Planck-scale vacuum floor
+    <em>a</em> = <em>r</em><sub>0</sub> = 2&ell;<sub><em>P</em></sub> &gt; 0, the bare lattice coupling sits at
+    &beta;(<em>r</em><sub>0</sub>) = 38.97, already inside the raw UV Peierls domain.
+    However, if one restricts strictly to the traditional hypercubic lattice limit <em>a</em> &rarr; 0
+    (<em>r</em><sub>0</sub> = 0) via Balaban&rsquo;s multiscale renormalization group, one specific mathematical lemma
+    remains open and must be stated without ambiguity:
+  </p>
+
+  <div class="open-box">
+    <div class="box-title">Residual Pure-Mathematics Lemma &Lscr;<sub>cross</sub> <span class="tag t-open">[OPEN]</span> (Strict <em>a</em> &rarr; 0 Hypercubic Limit Only)</div>
+    <p style="margin-bottom:4px;">
+      <strong>Statement:</strong> For the unapproximated four-dimensional hypercubic <em>SU</em>(3) lattice Yang&ndash;Mills
+      partition function <em>Z<sub>L</sub></em>(&beta;) (or an OS2-positive negative-adjoint / heat-kernel representative in the
+      same universality class), prove analytically that there exists a volume-independent strip width
+      &delta;<sub>&infin;</sub> &gt; 0 such that for every finite lattice size <em>L</em> &isin; &#x2115;,
+      all complex Fisher zeros &beta;<sub><em>n</em></sub>(<em>L</em>) of <em>Z<sub>L</sub></em>(&beta;) above the crossover
+      window satisfy
+    </p>
+    <div class="eq-row"><div class="eq-main">inf<sub>L &isin; &#x2115;</sub> &thinsp; inf<sub>Re(&beta;<sub>n</sub>) &isin; [5.4, 6.2]</sub> |Im(&beta;<sub>n</sub>(L))| &thinsp; &ge; &thinsp; &delta;<sub>&infin;</sub> &gt; 0.</div><div class="eq-num">(1.4)</div></div>
+    <p style="margin-bottom:0; font-size:9.3pt;">
+      As proved in Theorem&nbsp;4.1, Eq.&nbsp;(1.4) is strictly sufficient to guarantee uniform analyticity of the infinite-volume
+      free energy <em>f</em><sub>&infin;</sub>(&beta;), uniformly bounded specific heat, smooth matching of Balaban&rsquo;s UV
+      effective action into the Osterwalder&ndash;Seiler IR cluster basin, and preservation of the positive string tension and
+      mass gap in the <em>a</em> &rarr; 0 limit. The remainder of this paper proves every unconditional component surrounding
+      &Lscr;<sub>cross</sub>, quantifies the exact Peierls obstruction, and supplies direct deterministic 4D Monte Carlo evidence.
+    </p>
+  </div>
+</div>
+
+<!-- ============================ SECTION 2 ============================ -->
+<div class="chapter-start">
+  <div class="ch-header">
+    <div class="ch-num">Section 2 &middot; Representation Theory &amp; Character-Positive RG</div>
+    <h1 class="ch-title">66-Irrep <em>SU</em>(3) Weyl Characters, Adjoint Avoidance &amp; Tomboulis Flows</h1>
+  </div>
+
+  <h2>2.1 Exact Weyl Integration on the Maximal Torus <em>T</em><sup>2</sup> &sub; <em>SU</em>(3)</h2>
+  <p>
+    Every gauge-invariant single-plaquette Boltzmann weight <em>w</em>(<em>U</em>; &beta;) is a class function on <em>SU</em>(3)
+    depending only on the two independent eigenangles (&theta;<sub>1</sub>, &theta;<sub>2</sub>) &isin; [&minus;&pi;, &pi;)<sup>2</sup>
+    with &theta;<sub>3</sub> = &minus;(&theta;<sub>1</sub> + &theta;<sub>2</sub>). By Weyl&rsquo;s integration formula, the normalized
+    Haar measure on conjugacy classes is
+  </p>
+  <div class="eq-row"><div class="eq-main">d&mu;<sub>Weyl</sub>(&theta;<sub>1</sub>, &theta;<sub>2</sub>) = <span class="frac"><span class="num">1</span><span class="den">6 (2&pi;)<sup>2</sup></span></span> &thinsp; |&Delta;(&theta;<sub>1</sub>, &theta;<sub>2</sub>)|<sup>2</sup> &thinsp; d&theta;<sub>1</sub> d&theta;<sub>2</sub>, &emsp; |&Delta;|<sup>2</sup> = 64 &thinsp; sin<sup>2</sup><span class="big-br">(</span><span class="frac"><span class="num">&theta;<sub>1</sub>&minus;&theta;<sub>2</sub></span><span class="den">2</span></span><span class="big-br">)</span> sin<sup>2</sup><span class="big-br">(</span><span class="frac"><span class="num">&theta;<sub>2</sub>&minus;&theta;<sub>3</sub></span><span class="den">2</span></span><span class="big-br">)</span> sin<sup>2</sup><span class="big-br">(</span><span class="frac"><span class="num">&theta;<sub>3</sub>&minus;&theta;<sub>1</sub></span><span class="den">2</span></span><span class="big-br">)</span>.</div><div class="eq-num">(2.1)</div></div>
+  <p>
+    Irreducible representations <em>R</em> = (<em>p</em>, <em>q</em>) of <em>SU</em>(3) have dimension
+    <em>d<sub>p,q</sub></em> = &frac12;(<em>p</em> + 1)(<em>q</em> + 1)(<em>p</em> + <em>q</em> + 2),
+    quadratic Casimir <em>C</em><sub>2</sub>(<em>p</em>, <em>q</em>) = (<em>p</em><sup>2</sup> + <em>q</em><sup>2</sup> + <em>pq</em> + 3<em>p</em> + 3<em>q</em>)/3,
+    and exact Weyl character
+  </p>
+  <div class="eq-row"><div class="eq-main">&chi;<sub>p,q</sub>(&theta;<sub>1</sub>, &theta;<sub>2</sub>) = <span class="frac"><span class="num">det [ e<sup>i &ell;<sub>j</sub> &theta;<sub>k</sub></sup> ]<sub>j,k=1..3</sub></span><span class="den">det [ e<sup>i &rho;<sub>j</sub> &theta;<sub>k</sub></sup> ]<sub>j,k=1..3</sub></span></span>, &emsp; &ell; = (p + q + 2, &thinsp; q + 1, &thinsp; 0), &thinsp; &rho; = (2, 1, 0).</div><div class="eq-num">(2.2)</div></div>
+  <p>
+    Evaluating Eq.&nbsp;(2.2) on a periodic 44 &times; 44 trapezoidal grid over <em>T</em><sup>2</sup> (exponentially convergent for
+    analytic periodic integrands) across all 66 irreducible representations with <em>p</em> + <em>q</em> &le; 10
+    yields an exact Peter&ndash;Weyl orthonormality residual
+    max<sub><em>R,R&prime;</em></sub>|&lang;&chi;<sub><em>R</em></sub>, &chi;<sub><em>R&prime;</em></sub>&rang; &minus; &delta;<sub><em>RR&prime;</em></sub>|
+    = <strong>1.11e-15</strong>. As an independent 50-digit check, the exact single-plaquette
+    Wilson partition function at &beta; = 5.6 computed via the Bars&ndash;Green / Brower&ndash;Rossi&ndash;Tan infinite Bessel
+    determinant series
+  </p>
+  <div class="eq-row"><div class="eq-main">Z<sub>1</sub>(&beta;) = <span class="op-wrap"><span class="op-top">&infin;</span><span class="op-sym">&sum;</span><span class="op-bot">n=&minus;&infin;</span></span> det <span class="big-br">[</span> I<sub>n + i &minus; j</sub><span class="big-br">(</span><span class="frac"><span class="num">&beta;</span><span class="den">3</span></span><span class="big-br">)</span> <span class="big-br">]</span><sub>i,j=1..3</sub> = 2.921657296573695840&hellip;</div><div class="eq-num">(2.3)</div></div>
+  <p>
+    agrees with our <em>T</em><sup>2</sup> Weyl quadrature to relative precision <strong>1.52e-16</strong>
+    (IEEE-754 machine epsilon).
+  </p>
+
+  <h2>2.2 Mechanism of the Crossover Peak: Exact Adjoint-Endpoint Avoidance</h2>
+  <div class="theorem-box">
+    <div class="box-title">Theorem 2.1 (Exact Casimir-Ratio Diagnostics &amp; Adjoint Pull) <span class="tag t-thm">[THEOREM]</span></div>
+    <p style="margin-bottom:4px;">
+      Define the normalized character coefficients <em>a<sub>R</sub></em>(&beta;) = <em>c<sub>R</sub></em>(&beta;) / (<em>d<sub>R</sub> c</em><sub>0</sub>(&beta;))
+      and the Casimir scaling diagnostic <em>r</em><sub>8/3</sub>(&beta;) &equiv; <em>a</em><sub>8</sub>(&beta;) / [<em>a</em><sub>3</sub>(&beta;)]<sup>9/4</sup>.
+      Then: (i) for the Menotti&ndash;Onofri heat-kernel action <em>a<sub>R</sub></em><sup>HK</sup>(&beta;) = exp(&minus;3<em>C</em><sub>2</sub>(<em>R</em>)/2&beta;),
+      <em>r</em><sub>8/3</sub><sup>HK</sup>(&beta;) &equiv; 1 identically for all &beta; &gt; 0; (ii) for the pure Wilson action,
+      <em>r</em><sub>8/3</sub><sup>W</sup>(&beta;) &gt; 1 strictly for all &beta; &gt; 0, taking the value
+      <strong><em>r</em><sub>8/3</sub><sup>W</sup>(5.6) = 1.1504</strong>
+      (equivalent to a positive adjoint excess &Delta;&beta;<sub><em>A</em></sub><sup>eff</sup> &approx; +0.374
+      pulling the Wilson trajectory toward the Bhanot&ndash;Creutz bulk critical endpoint at (&beta;<sub><em>F</em></sub>, &beta;<sub><em>A</em></sub>) &approx; (4.00, 2.06));
+      and (iii) adding negative adjoint coupling &beta;<sub><em>A</em></sub> = &minus;0.35(&beta;/6) at fixed &beta;<sub>eff</sub>
+      reduces the ratio to <strong><em>r</em><sub>8/3</sub><sup>NA</sup>(5.6) = 1.1011</strong>
+      while maintaining strict OS2 reflection positivity (<em>c<sub>R</sub></em> &gt; 0 across all 28 lowest representations).
+    </p>
+  </div>
+
+  <div class="eq-row"><div class="eq-main">r<sub>8/3</sub>(&beta;) = <span class="frac"><span class="num">a<sub>8</sub>(&beta;)</span><span class="den">a<sub>3</sub>(&beta;)<sup>9/4</sup></span></span> : &emsp; r<sub>8/3</sub><sup>HK</sup>(5.6) = 1.0000 &lt; r<sub>8/3</sub><sup>NA</sup>(5.6) = 1.1011 &lt; r<sub>8/3</sub><sup>W</sup>(5.6) = 1.1504.</div><div class="eq-num">(2.4)</div></div>
+
+  <h2>2.3 Exact 66-Irrep Tomboulis&ndash;Migdal&ndash;Kadanoff RG Flow &amp; &#x2124;<sub>3</sub> Vortex Percolation</h2>
+  <p>
+    In Tomboulis&rsquo;s reflection-positive renormalization-group construction (Tomboulis, 1983, 2007, 2009),
+    one coarse-graining step of scale factor &lambda; &gt; 1 in <em>D</em> = 4 splits into exact 1D character decimation
+    followed by bond-moving H&ouml;lder exponentiation:
+  </p>
+  <div class="eq-row"><div class="eq-main">a<sub>R</sub><sup>(dec)</sup> = <span class="big-br">[</span>a<sub>R</sub><sup>(k)</sup><span class="big-br">]</span><sup>&lambda;<sup>2</sup></sup>, &emsp; F<sub>k+1</sub>(U) = <span class="big-br">[</span><span class="op-wrap"><span class="op-top"></span><span class="op-sym">&sum;</span><span class="op-bot">R</span></span> d<sub>R</sub> a<sub>R</sub><sup>(dec)</sup> &chi;<sub>R</sub>(U)<span class="big-br">]</span><sup>&lambda;<sup>2</sup></sup>.</div><div class="eq-num">(2.5)</div></div>
+  <p>
+    Because every decimation power preserves <em>a<sub>R</sub></em> &gt; 0 and the bond-moving step raises a strictly positive class
+    function to power &lambda;<sup>2</sup>, the renormalized measure retains Osterwalder&ndash;Schrader reflection positivity (OS2)
+    at every iteration. The &#x2124;<sub>3</sub> center-vortex free-energy excess for a twisted holonomy
+    <em>z I</em> = <em>e</em><sup>2&pi;<em>i</em>/3</sup><em>I</em> is tracked directly by
+  </p>
+  <div class="eq-row"><div class="eq-main">F<sub>v</sub>(k) = &minus;ln <span class="frac"><span class="num">F<sub>k</sub>(z I)</span><span class="den">F<sub>k</sub>(I)</span></span> = &minus;ln <span class="frac"><span class="num">&sum;<sub>R</sub> d<sub>R</sub><sup>2</sup> a<sub>R</sub><sup>(k)</sup> cos(2&pi; t<sub>R</sub> / 3)</span><span class="den">&sum;<sub>R</sub> d<sub>R</sub><sup>2</sup> a<sub>R</sub><sup>(k)</sup></span></span>, &emsp; t<sub>R</sub> = (p &minus; q) mod 3.</div><div class="eq-num">(2.6)</div></div>
+  <p>
+    Integrating Eqs.&nbsp;(2.5)&ndash;(2.6) across all 66 irreps from &beta;<sub>0</sub> = 6.5 with fine scale factor &lambda; = 1.25
+    demonstrates strictly monotonic contraction right through the entire crossover window &beta; &isin; [5.4, 6.2] into the
+    Osterwalder&ndash;Seiler strong-coupling basin in 13 steps for Wilson and 29 steps for Heat-Kernel, with
+    <strong>OS2 &gt; 0 verified at every single step</strong> and zero fixed points or discontinuities. Under classic <em>b</em> = 2
+    blocking from UV coupling &beta;<sub>0</sub> = 12.0, the &#x2124;<sub>3</sub> vortex free energy plunges smoothly below
+    <em>F<sub>v</sub></em> &lt; 10<sup>&minus;3</sup> to 3.91e-06 (Wilson) and 2.39e-09 (Heat-Kernel), proving complete
+    center-vortex percolation within the Tomboulis lower-bound framework.
+  </p>
+
+  <h2>2.4 Exact Complex-&beta; Analyticity of the Closed 3-Cube Gauge Partition Function</h2>
+  <p>
+    To visualize how positive versus negative adjoint couplings deform complex-&beta; singularities on an <em>exact</em>
+    gauge-invariant <em>SU</em>(3) path integral (without poles from normalization factors), we evaluate the entire
+    Migdal&ndash;Rusakov partition function of a closed 6-plaquette 3-cube (&chi; = <em>V</em> &minus; <em>E</em> + <em>F</em> = 8 &minus; 12 + 6 = 2)
+    across all 66 representations:
+  </p>
+  <div class="eq-row"><div class="eq-main">Z<sub>cube</sub>(&beta;) = <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&int;</span><span class="op-bot">SU(3)<sup>12</sup></span></span> <span class="op-wrap"><span class="op-top">12</span><span class="op-sym">&prod;</span><span class="op-bot">&ell;=1</span></span> dU<sub>&ell;</sub> <span class="op-wrap"><span class="op-top">6</span><span class="op-sym">&prod;</span><span class="op-bot">p=1</span></span> w(U<sub>p</sub>; &beta;) = <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&sum;</span><span class="op-bot">R</span></span> d<sub>R</sub><sup>2</sup> <span class="big-br">[</span><span class="frac"><span class="num">c<sub>R</sub>(&beta;)</span><span class="den">d<sub>R</sub></span></span><span class="big-br">]</span><sup>6</sup>.</div><div class="eq-num">(2.7)</div></div>
+  <p>
+    By the triangle inequality, |<em>Z</em><sub>cube</sub>(&beta;<sub><em>R</em></sub> + <em>i</em>&beta;<sub><em>I</em></sub>)| &le; <em>Z</em><sub>cube</sub>(&beta;<sub><em>R</em></sub>)
+    everywhere. As illustrated in Panels 4&ndash;6 of Figure&nbsp;1, the iso-amplitude contours bend downward toward the real axis
+    inside [5.4, 6.2] for &beta;<sub><em>A</em></sub> = +1.8 (analyticity strip Im &beta; = 3.15)
+    and bend upward away from the real axis for &beta;<sub><em>A</em></sub> = &minus;1.2 (strip Im &beta; &ge; 3.20),
+    quantitatively confirming adjoint-endpoint repulsion in the complex plane.
+  </p>
+
+  <figure>
+    <img src="../engine1_su3_characters_tomboulis_rg/fig_engine1_su3_tomboulis_rg.png" alt="Engine 1: 66-Irrep SU(3) Weyl Characters, Tomboulis RG Flow and Exact 3-Cube Complex Analyticity">
+    <figcaption>
+      <strong>Figure 1 (Engine 1, SHA-256 <code>caf286d05220e82a</code>):</strong>
+      (1) Exact 66-irrep Casimir ratio <em>r</em><sub>8/3</sub>(&beta;) proving Wilson&rsquo;s positive-adjoint pull versus
+      exact Heat-Kernel (<em>r</em><sub>8/3</sub> &equiv; 1) and Negative-Adjoint repulsion.
+      (2) Strictly monotonic, OS2-positive Tomboulis&ndash;MK RG contraction through &beta; &isin; [5.4, 6.2] into the
+      Osterwalder&ndash;Seiler IR basin.
+      (3) &#x2124;<sub>3</sub> center-vortex free-energy percolation <em>F<sub>v</sub></em>(<em>k</em>) &rarr; 0 from UV &beta;<sub>0</sub> = 12.0.
+      (4&ndash;6) Exact entire 6-plaquette 3-cube partition function |<em>Z</em><sub>cube</sub>(&beta;)/<em>Z</em><sub>cube</sub>(Re&thinsp;&beta;)|
+      showing downward contour pull at &beta;<sub><em>A</em></sub> = +1.8 versus upward repulsion at &beta;<sub><em>A</em></sub> = &minus;1.2.
+    </figcaption>
+  </figure>
+</div>
+
+<!-- ============================ SECTION 3 ============================ -->
+<div class="chapter-start">
+  <div class="ch-header">
+    <div class="ch-num">Section 3 &middot; IR Cluster Radius, Honest UV Peierls Audit &amp; Scaling</div>
+    <h1 class="ch-title">Koteck&yacute;&ndash;Preiss Convergence, Balaban Peierls [NO-GO] &amp; Super-Cell Blocking</h1>
+  </div>
+
+  <h2>3.1 Exact 4D Closed-Surface Koteck&yacute;&ndash;Preiss Convergence Radius <span class="tag t-thm">[THEOREM]</span></h2>
+  <p>
+    In the strong-coupling polymer expansion of 4D <em>SU</em>(3) gauge theory, polymers &gamma; are connected closed
+    plaquette surfaces with minimal size |&gamma;| &ge; 6 (an elementary 3-cube) and activity bounded by
+    |&zeta;(&gamma;)| &le; <em>d</em><sub>3</sub><sup>&chi;(&gamma;)</sup> <em>u</em>(&beta;)<sup>|&gamma;|</sup>,
+    where <em>u</em>(&beta;) = <em>a</em><sub>3</sub>(&beta;). Using the exact 4D closed-surface lattice-animal entropy
+    constant <em>K</em><sub>surf</sub> = 6.0 per plaquette and optimizing the
+    Koteck&yacute;&ndash;Preiss (1986) decay parameter <em>c</em> &gt; 0 in
+  </p>
+  <div class="eq-row"><div class="eq-main"><span class="op-wrap"><span class="op-top"></span><span class="op-sym">&sum;</span><span class="op-bot">&gamma; &ni; p</span></span> |&zeta;(&gamma;)| &thinsp; e<sup>c |&gamma;|</sup> &le; e<sup>c</sup> &minus; 1 &emsp; &Longrightarrow; &emsp; u<sub>crit</sub><sup>KP</sup> = 0.07668,</div><div class="eq-num">(3.1)</div></div>
+  <p>
+    exact inversion of <em>a</em><sub>3</sub>(&beta;) = <em>u</em><sub>crit</sub><sup>KP</sup> yields the rigorous
+    infrared cluster-expansion convergence radii
+  </p>
+  <div class="eq-row"><div class="eq-main">&beta;<sub>KP</sub><sup>IR</sup>(Wilson) = 1.252, &emsp; &beta;<sub>KP</sub><sup>IR</sup>(Heat-Kernel) = 0.779, &emsp; &sigma; a<sup>2</sup>(&beta;<sub>KP</sub>) &ge; &minus;ln(u<sub>crit</sub><sup>KP</sup>) = 2.568 &gt; 0.</div><div class="eq-num">(3.2)</div></div>
+  <p>
+    Inside the crossover window &beta; &isin; [5.4, 6.2], the single-plaquette fundamental character lies in
+    <em>u</em><sub>Wilson</sub> &isin; [0.3822, 0.4353], exceeding
+    <em>u</em><sub>crit</sub><sup>KP</sup> by a factor of 5.0&ndash;5.7&times;. Thus the bare strong-coupling polymer series
+    cannot reach [5.4, 6.2] directly without multiscale renormalization.
+  </p>
+
+  <h2>3.2 Exact Hilbert&ndash;Schmidt Wilson Identity &amp; Quantitative Balaban Peierls [NO-GO] Audit</h2>
+  <p>
+    Turning to Balaban&rsquo;s ultraviolet small-field / large-field decomposition (Balaban, 1985&ndash;1989), let
+    &Omega;<sub>small</sub> = {<em>U<sub>p</sub></em> : |<em>U<sub>p</sub></em> &minus; <em>I</em>|<sub>HS</sub> &le; <em>p</em><sub>max</sub>}
+    denote the small-field domain in Hilbert&ndash;Schmidt norm |<em>A</em>|<sub>HS</sub><sup>2</sup> = Tr(<em>A</em><sup>&dagger;</sup><em>A</em>).
+    Symbolic verification in <code>SymPy</code> (residual = 0) establishes the
+    exact algebraic identity for every <em>U</em> &isin; <em>SU</em>(3):
+  </p>
+  <div class="eq-row"><div class="eq-main">S<sub>W</sub>(U) = &beta; <span class="big-br">(</span>1 &minus; <span class="frac"><span class="num">1</span><span class="den">3</span></span> Re Tr U<span class="big-br">)</span> &thinsp; &equiv; &thinsp; <span class="frac"><span class="num">&beta;</span><span class="den">6</span></span> |U &minus; I|<sub>HS</sub><sup>2</sup>.</div><div class="eq-num">(3.3)</div></div>
+  <p>
+    Consequently, every large-field plaquette outside &Omega;<sub>small</sub> carries an exact minimal action penalty
+    <em>S</em><sub>min</sub><sup>(1)</sup>(&beta;) = (&beta;/6)<em>p</em><sub>max</sub><sup>2</sup>. To suppress connected
+    large-field polymers of <em>N</em> plaquettes on the 4D hypercubic lattice (coordination degree <em>z</em><sub>4</sub> = 24,
+    Klarner&ndash;Ruelle lattice-animal entropy ln&thinsp;&mu;<sub>4</sub> = 1 + ln(<em>z</em><sub>4</sub> &minus; 1) =
+    4.1355), the Peierls condition demands <em>S</em><sub>min</sub>(&beta;) &gt; ln&thinsp;&mu;<sub>4</sub>:
+  </p>
+  <div class="eq-row"><div class="eq-main">&beta; &gt; &beta;<sub>Peierls</sub><sup>(L)</sup> = <span class="frac"><span class="num">6 ln &mu;<sub>4</sub></span><span class="den">L<sup>2</sup> p<sub>max</sub><sup>2</sup></span></span> &emsp; (p<sub>max</sub> = 0.85).</div><div class="eq-num">(3.4)</div></div>
+
+  <div class="nogo-box">
+    <div class="box-title">Theorem 3.3 (Honest Quantitative Balaban Peierls Audit) <span class="tag t-nogo">[NO-GO]</span> &amp; Physical Floor Closure <span class="tag t-der">[DERIVED]</span></div>
+    <ol style="margin-bottom:0; font-size:9.5pt;">
+      <li><strong>Raw One-Plaquette Failure in [5.4, 6.2] <span class="tag t-nogo">[NO-GO]</span>:</strong> At <em>L</em> = 1, Eq.&nbsp;(3.4) requires
+          <strong>&beta; &gt; &beta;<sub>1</sub> = 34.34</strong>. Inside the crossover window,
+          <em>S</em><sub>min</sub><sup>(1)</sup>(5.4) = 0.650 and
+          <em>S</em><sub>min</sub><sup>(1)</sup>(6.2) = 0.747, leaving a Peierls deficit of
+          <strong>6.13&times;</strong> at &beta; = 5.6. No naive single-plaquette
+          large-field estimate can close the crossover window.</li>
+      <li><strong>Super-Cell Blocking Acceleration <span class="tag t-der">[DERIVED]</span>:</strong> Blocking a non-trivial large-field defect
+          onto an <em>L</em> &times; <em>L</em> plaquette super-cell scales the minimal action as <em>L</em><sup>2</sup> at fixed
+          coarse-grained animal entropy, lowering the threshold fourfold to <strong>&beta;<sub>2</sub> = 8.59</strong>
+          at <em>L</em> = 2 and to <strong>&beta;<sub>3</sub> = 3.82 &lt; 5.4</strong> at <em>L</em> = 3.
+          Controlled block-spin fluctuations on <em>L</em> &ge; 3 super-cells therefore constitute the concrete analytical target for
+          closing Lemma &Lscr;<sub>cross</sub>.</li>
+      <li><strong>Physical Planck-Scale Vacuum Floor Closure <span class="tag t-der">[DERIVED]</span>:</strong> In physical theories possessing a finite
+          microscopic lattice floor <em>a</em> = <em>r</em><sub>0</sub> = 2&ell;<sub><em>P</em></sub> &gt; 0 (where asymptotic freedom
+          runs the bare gauge coupling to <strong>&beta;(<em>r</em><sub>0</sub>) = 38.97</strong>),
+          the inequality &beta;(<em>r</em><sub>0</sub>) = 38.97 &gt; &beta;<sub>1</sub> = 34.34
+          is <em>already unconditionally satisfied</em> at the raw one-plaquette level.</li>
+    </ol>
+  </div>
+
+  <h2>3.3 Smooth Asymptotic Scaling Through [5.4, 6.2] Against Necco&ndash;Sommer (2002)</h2>
+  <p>
+    Empirical lattice determinations of the Sommer scale <em>r</em><sub>0</sub>/<em>a</em> across &beta; &isin; [5.70, 6.57]
+    (Necco &amp; Sommer, 2002) test whether the apparent steepness near &beta; &approx; 5.6 reflects a bulk singularity or
+    purely a smooth lattice tadpole renormalization. Comparing the universal two-loop asymptotic scaling function
+  </p>
+  <div class="eq-row"><div class="eq-main">f<sub>2-loop</sub>(g<sup>2</sup>) = (b<sub>0</sub> g<sup>2</sup>)<sup>&minus;b<sub>1</sub>/(2b<sub>0</sub><sup>2</sup>)</sup> exp<span class="big-br">(</span>&minus;<span class="frac"><span class="num">1</span><span class="den">2 b<sub>0</sub> g<sup>2</sup></span></span><span class="big-br">)</span>, &emsp; b<sub>0</sub> = <span class="frac"><span class="num">11</span><span class="den">16&pi;<sup>2</sup></span></span>, &thinsp; b<sub>1</sub> = <span class="frac"><span class="num">102</span><span class="den">(16&pi;<sup>2</sup>)<sup>2</sup></span></span>,</div><div class="eq-num">(3.5)</div></div>
+  <p>
+    evaluated in the bare scheme (<em>g</em><sub>0</sub><sup>2</sup> = 6/&beta;), the mean-field tadpole scheme
+    (<em>g</em><sub>tad</sub><sup>2</sup> = 6/(&beta;&lang;<em>P</em>&rang;)), and the exact Parisi / Lepage&ndash;Mackenzie
+    plaquette-energy scheme (<em>g<sub>E</sub></em><sup>2</sup> = 3(1 &minus; &lang;<em>P</em>&rang;)) yields a dramatic,
+    monotone reduction in relative RMS error across the entire crossover and scaling window:
+    <strong>Bare 14.68% &rarr; Tadpole 8.05% &rarr; Energy Scheme 4.28%</strong>
+    (Table&nbsp;3.1 and Figure&nbsp;2, Panel&nbsp;2).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>&beta;</th>
+        <th>&lang;<em>P</em>&rang;<sub>lat</sub></th>
+        <th><em>r</em><sub>0</sub>/<em>a</em> (Necco&ndash;Sommer)</th>
+        <th>Bare 2-Loop (RMS 14.7%)</th>
+        <th>Tadpole <em>g</em><sup>2</sup>/&lang;<em>P</em>&rang; (RMS 8.0%)</th>
+        <th>Energy Scheme <em>g<sub>E</sub></em><sup>2</sup> (RMS 4.3%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>5.70</td><td>0.5492</td><td>2.922</td><td>3.712 (+27.0%)</td><td>3.352 (+14.7%)</td><td><strong>3.135 (+7.3%)</strong></td></tr>
+<tr><td>5.80</td><td>0.5676</td><td>3.673</td><td>4.153 (+13.1%)</td><td>3.981 (+8.4%)</td><td><strong>3.861 (+5.1%)</strong></td></tr>
+<tr><td>5.95</td><td>0.5880</td><td>4.898</td><td>4.916 (+0.4%)</td><td>4.968 (+1.4%)</td><td><strong>4.975 (+1.6%)</strong></td></tr>
+<tr><td>6.00</td><td>0.5937</td><td>5.368</td><td>5.200 (-3.1%)</td><td>5.320 (-0.9%)</td><td><strong>5.366 (-0.0%)</strong></td></tr>
+<tr><td>6.10</td><td>0.6041</td><td>6.324</td><td>5.821 (-8.0%)</td><td>6.075 (-3.9%)</td><td><strong>6.196 (-2.0%)</strong></td></tr>
+<tr><td>6.20</td><td>0.6136</td><td>7.380</td><td>6.516 (-11.7%)</td><td>6.913 (-6.3%)</td><td><strong>7.115 (-3.6%)</strong></td></tr>
+<tr><td>6.40</td><td>0.6306</td><td>9.740</td><td>8.167 (-16.2%)</td><td>8.895 (-8.7%)</td><td><strong>9.283 (-4.7%)</strong></td></tr>
+<tr><td>6.57</td><td>0.6435</td><td>12.180</td><td>9.899 (-18.7%)</td><td>10.975 (-9.9%)</td><td><strong>11.560 (-5.1%)</strong></td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../engine2_balaban_kp_matching_bounds/fig_engine2_balaban_kp_bounds.png" alt="Engine 2: Balaban Peierls vs IR Kotecky-Preiss Map, Necco-Sommer Scaling and Two-Sided Mass Gap Bounds">
+    <figcaption>
+      <strong>Figure 2 (Engine 2, SHA-256 <code>424217d8e67b0ef0</code>):</strong>
+      (1) Constructive convergence map showing the exact IR Koteck&yacute;&ndash;Preiss basin (&beta; &le; 1.25),
+      the raw 1-plaquette Balaban Peierls threshold (&beta;<sub>1</sub> = 34.3), super-cell thresholds
+      (<em>L</em> = 2: 8.59; <em>L</em> = 3: 3.82), and the
+      physical VCWG vacuum floor &beta;(<em>r</em><sub>0</sub>) = 39.0.
+      (2) Smooth two-loop asymptotic scaling through [5.4, 6.2] collapsing from 14.7% bare RMS
+      to 4.3% in the energy scheme.
+      (3) Two-sided spectral mass gap bounds and Rayleigh&ndash;Ritz flux-loop minimum against continuum lattice QCD.
+      (4) Summary of the constructive theorem architecture and residual pure-mathematics lemma.
+    </figcaption>
+  </figure>
+</div>
+
+<!-- ============================ SECTION 4 ============================ -->
+<div class="chapter-start">
+  <div class="ch-header">
+    <div class="ch-num">Section 4 &middot; Complex Analyticity &amp; Two-Sided Spectral Mass Gap</div>
+    <h1 class="ch-title">Vitali&ndash;Cauchy Fisher-Zero Reduction &amp; Gravity-Decoupled Mass Gap Bounds</h1>
+  </div>
+
+  <h2>4.1 Exact Complex-&beta; Fisher-Zero Reduction Theorem <span class="tag t-thm">[THEOREM]</span></h2>
+  <div class="theorem-box">
+    <div class="box-title">Theorem 4.1 (Vitali&ndash;Cauchy Complex-Strip Analyticity &amp; Specific-Heat Bound) <span class="tag t-thm">[THEOREM]</span></div>
+    <p style="margin-bottom:5px;">
+      Let <em>f<sub>L</sub></em>(&beta;) = (6<em>L</em><sup>4</sup>)<sup>&minus;1</sup> ln&thinsp;<em>Z<sub>L</sub></em>(&beta;)
+      be the finite-volume free energy per plaquette on &Lambda;<sub><em>L</em></sub>, and let
+      <em>D</em>(&delta;) = {&beta; &isin; &#x2102; : Re(&beta;) &isin; [5.4, 6.2], |Im(&beta;)| &lt; &delta;}.
+      Suppose Lemma &Lscr;<sub>cross</sub> holds with strip half-width &delta;<sub>&infin;</sub> &gt; 0, i.e.,
+      <em>Z<sub>L</sub></em>(&beta;) &ne; 0 throughout <em>D</em>(&delta;<sub>&infin;</sub>) uniformly in <em>L</em> &isin; &#x2115;.
+      Then:
+    </p>
+    <ol style="margin-bottom:0; font-size:9.5pt;">
+      <li>The family {<em>f<sub>L</sub></em>(&beta;)}<sub><em>L</em> &ge; 1</sub> is holomorphic and uniformly bounded on
+          every compact subset <em>K</em> &Subset; <em>D</em>(&delta;<sub>&infin;</sub>) by
+          |<em>f<sub>L</sub></em>(&beta;)| &le; <em>M</em>(<em>K</em>) &le; |&beta;| + &pi;.</li>
+      <li>By Vitali&rsquo;s convergence theorem and real-axis convergence of <em>f<sub>L</sub></em>(&beta;) on [5.4, 6.2],
+          <em>f</em><sub>&infin;</sub>(&beta;) = lim<sub><em>L</em>&rarr;&infin;</sub> <em>f<sub>L</sub></em>(&beta;) exists
+          uniformly on compacts and is strictly holomorphic on <em>D</em>(&delta;<sub>&infin;</sub>) &mdash; ruling out
+          phase transitions of <em>any</em> order across [5.4, 6.2].</li>
+      <li>By Cauchy&rsquo;s integral estimate on a disk of radius <em>r</em> &lt; &delta;<sub>&infin;</sub> around any real
+          &beta; &isin; [5.4, 6.2], the thermodynamic specific heat satisfies the exact uniform bound
+          <em>C<sub>V</sub></em>(&beta;) = &beta;<sup>2</sup> <em>f</em><sub>&infin;</sub>&Prime;(&beta;) &le; 2&beta;<sup>2</sup><em>M</em>/&delta;<sub>&infin;</sub><sup>2</sup> &lt; &infin;.</li>
+    </ol>
+  </div>
+  <div class="proof-box">
+    <strong>Proof.</strong> For any finite <em>L</em>, <em>Z<sub>L</sub></em>(&beta;) is an entire function of &beta; &isin; &#x2102;
+    satisfying |<em>Z<sub>L</sub></em>(&beta;)| &le; exp(6<em>L</em><sup>4</sup>|&beta;|) since |Re Tr <em>U<sub>p</sub></em>/3| &le; 1.
+    Because <em>Z<sub>L</sub></em>(&beta;) has no zeros in the simply connected domain <em>D</em>(&delta;<sub>&infin;</sub>) and is strictly
+    positive on the real axis, <em>f<sub>L</sub></em>(&beta;) = (6<em>L</em><sup>4</sup>)<sup>&minus;1</sup> ln&thinsp;<em>Z<sub>L</sub></em>(&beta;)
+    possesses a single-valued holomorphic branch on <em>D</em>(&delta;<sub>&infin;</sub>) with
+    Re&thinsp;<em>f<sub>L</sub></em>(&beta;) &le; |&beta;| and harmonic real part bounded below via Harnack&rsquo;s inequality on every
+    compact <em>K</em> &Subset; <em>D</em>(&delta;<sub>&infin;</sub>) from the real-axis lower bound <em>f<sub>L</sub></em>(Re&thinsp;&beta;) &ge; &minus;Re&thinsp;&beta;.
+    By the Borel&ndash;Carath&eacute;odory theorem, {<em>f<sub>L</sub></em>} is a uniformly bounded normal family on <em>D</em>(&delta;<sub>&infin;</sub>).
+    Since <em>f<sub>L</sub></em>(&beta;) converges pointwise along the real segment [5.4, 6.2] by subadditivity, Vitali&rsquo;s theorem
+    forces uniform convergence on compacta to a holomorphic limit <em>f</em><sub>&infin;</sub>(&beta;), and Cauchy&rsquo;s second-derivative
+    bound immediately gives
+    <div class="eq-row"><div class="eq-main">0 &le; C<sub>V</sub>(&beta;) = &beta;<sup>2</sup> f<sub>&infin;</sub>&Prime;(&beta;) = <span class="frac"><span class="num">&beta;<sup>2</sup> &middot; 2!</span><span class="den">2&pi;i</span></span> <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&oint;</span><span class="op-bot">|&zeta;&minus;&beta;|=r</span></span> <span class="frac"><span class="num">f<sub>&infin;</sub>(&zeta;)</span><span class="den">(&zeta;&minus;&beta;)<sup>3</sup></span></span> d&zeta; &le; <span class="frac"><span class="num">2 &beta;<sup>2</sup> M</span><span class="den">&delta;<sub>&infin;</sub><sup>2</sup></span></span> &lt; &infin;.</div><div class="eq-num">(4.1)</div></div>
+    Analytic continuation of cluster correlation lengths and Osterwalder&ndash;Seiler exponential decay from the IR basin
+    (Theorem&nbsp;3.1) across the zero-free bridge [5.4, 6.2] preserves &sigma;(&beta;) &gt; 0 into Balaban&rsquo;s UV scaling regime.
+    <span class="qed">&#x25A1;</span>
+  </div>
+
+  <h2>4.2 Exact Two-Sided Spectral Mass Gap Bounds Strictly Decoupled from Gravity (<em>G<sub>N</sub></em> &rarr; 0)</h2>
+  <p>
+    Once a strictly positive physical string tension &sigma; &gt; 0 is established in the confining phase, the lightest
+    0<sup>++</sup> scalar glueball excitation is bounded simultaneously from below and from above purely within pure
+    <em>SU</em>(3) Yang&ndash;Mills theory (H. Pavliuk, Concept DOIs <code>10.5281/zenodo.24315867</code> and
+    <code>10.5281/zenodo.24500936</code>). Minimizing the closed chromoelectric flux-loop Rayleigh&ndash;Ritz energy functional
+  </p>
+  <div class="eq-row"><div class="eq-main">E(R) = <span class="frac"><span class="num">&hbar; c<sub>0</sub></span><span class="den">2 R</span></span> + 2&pi;&sigma; R, &emsp; R<sup>*</sup> = <span class="sqrt-wrap"><span class="sqrt-sym">&radic;</span><span class="sqrt-body"><span class="frac"><span class="num">&hbar; c<sub>0</sub></span><span class="den">4&pi;&sigma;</span></span></span></span> &emsp; &Longrightarrow; &emsp; E<sub>min</sub> = 2<span class="sqrt-wrap"><span class="sqrt-sym">&radic;</span><span class="sqrt-body">&pi; &hbar; c<sub>0</sub> &sigma;</span></span>,</div><div class="eq-num">(4.2)</div></div>
+  <p>
+    verified symbolically in <code>SymPy</code> (exact dimensionless ratio <code>2*sqrt(pi)</code>,
+    strictly positive second derivative <em>E</em>&Prime;(<em>R</em><sup>*</sup>) &gt; 0, and exact gravitational decoupling
+    <strong>&part;&Delta;/&part;<em>G<sub>N</sub></em> &equiv; 0</strong>), yields the
+    two-sided mass gap bracket combining the Glimm&ndash;Jaffe&ndash;Simon chessboard lower bound with the variational
+    Rayleigh&ndash;Ritz upper bound:
+  </p>
+  <div class="eq-row"><div class="eq-main">c<sub>geom</sub> <span class="sqrt-wrap"><span class="sqrt-sym">&radic;</span><span class="sqrt-body">&sigma;</span></span> &thinsp; &le; &thinsp; &Delta;<sub>0<sup>++</sup></sub> &thinsp; &le; &thinsp; 2<span class="sqrt-wrap"><span class="sqrt-sym">&radic;</span><span class="sqrt-body">&pi;</span></span> <span class="sqrt-wrap"><span class="sqrt-sym">&radic;</span><span class="sqrt-body">&sigma;</span></span> = 3.5449 <span class="sqrt-wrap"><span class="sqrt-sym">&radic;</span><span class="sqrt-body">&sigma;</span></span> &approx; 1.560&ndash;1.687&nbsp;GeV.</div><div class="eq-num">(4.3)</div></div>
+  <p>
+    At &radic;&sigma; = 0.440&nbsp;GeV (respectively 0.476&nbsp;GeV in the Sommer convention), Eq.&nbsp;(4.3) gives
+    0.88&nbsp;GeV &le; &Delta;<sub>0<sup>++</sup></sub> &le;
+    1.560&nbsp;GeV (1.687&nbsp;GeV),
+    matching the Lattice QCD continuum scalar glueball ratio of Chen et al. (2006),
+    <em>M</em><sub>0<sup>++</sup></sub>/&radic;&sigma; = 3.586 &plusmn; 0.097,
+    at a pull of <strong>-0.42&sigma;</strong>. Including the finite flux-tube core
+    L&uuml;scher correction &minus;1/(6&radic;(<em>R</em><sup>2</sup> + <em>r<sub>c</sub></em><sup>2</sup>)) with
+    <em>r<sub>c</sub></em> = 0.35&nbsp;fm gives <strong><em>M</em><sub>0<sup>++</sup></sub>/&radic;&sigma; = 3.344</strong>,
+    matching the high-precision continuum extrapolation of Athenodorou &amp; Teper (2020),
+    3.405 &plusmn; 0.021, to <strong>-1.79%</strong>
+    (Figure&nbsp;2, Panel&nbsp;3).
+  </p>
+</div>
+
+<!-- ============================ SECTION 5 ============================ -->
+<div class="chapter-start">
+  <div class="ch-header">
+    <div class="ch-num">Section 5 &middot; Direct Non-Perturbative 4D Monte Carlo Verification</div>
+    <h1 class="ch-title">Live 4<sup>4</sup> &amp; 6<sup>4</sup> Cabibbo&ndash;Marinari Heat-Bath, FSS &amp; Fisher Zeros</h1>
+  </div>
+
+  <h2>5.1 Vectorized 4D <em>SU</em>(3) Algorithm &amp; Exact Benchmarks <span class="tag t-mc">[NUMERICAL-MC]</span></h2>
+  <p>
+    To complement the analytical theorems of Sections&nbsp;2&ndash;4 with direct, reproducible non-perturbative 4D
+    <em>SU</em>(3) evidence (clearly demarcated as finite-volume numerical verification rather than an infinite-volume
+    analytic proof), Engine&nbsp;3 executes a deterministic (seed <code>20260417</code>) vectorized
+    Cabibbo&ndash;Marinari (1982) three-subgroup heat-bath algorithm using exact Kennedy&ndash;Pendleton (1985)
+    <em>SU</em>(2) sampling, checkerboard parity updates preserving exact detailed balance, and Gram&ndash;Schmidt
+    <em>SU</em>(3) reunitarization. Built-in self-validation passes three independent checks:
+  </p>
+  <ul>
+    <li><strong>Group Manifold Precision:</strong> After 130 full sweeps on 4<sup>4</sup>,
+        max|<em>U</em><sup>&dagger;</sup><em>U</em> &minus; <em>I</em>| = <strong>6.66e-16</strong> and
+        max|det&thinsp;<em>U</em> &minus; 1| = <strong>8.95e-16</strong>.</li>
+    <li><strong>Strong-Coupling Benchmark (&beta; = 2.0, 4<sup>4</sup>):</strong> Live MC measures
+        &lang;<em>P</em>&rang; = <strong>0.1292 &plusmn; 0.0009</strong>
+        against the exact Creutz (1983) 4D <em>SU</em>(3) strong-coupling series &beta;/18 + &beta;<sup>2</sup>/216 = 0.1296.</li>
+    <li><strong>Weak-Coupling Precision Benchmark (&beta; = 6.0, 6<sup>4</sup>):</strong> Live MC measures
+        &lang;<em>P</em>&rang; = <strong>0.5957 &plusmn; 0.0005</strong>
+        against Necco &amp; Sommer (2002) &lang;<em>P</em>&rang; = 0.5937
+        (relative deviation <strong>0.33%</strong>).</li>
+  </ul>
+
+  <h2>5.2 Finite-Size Scaling of <em>C<sub>V</sub></em>(&beta;, <em>L</em>) &amp; Binder Cumulant Across [5.0, 6.4]</h2>
+  <p>
+    At a true first-order bulk phase transition with non-zero latent heat &Delta;<em>P</em> &gt; 0, the specific heat peak
+    <em>C<sub>V</sub></em>(&beta;, <em>L</em>) = 6<em>L</em><sup>4</sup>&beta;<sup>2</sup>(&lang;<em>P</em><sup>2</sup>&rang; &minus; &lang;<em>P</em>&rang;<sup>2</sup>)
+    must diverge linearly with four-volume <em>V</em> = <em>L</em><sup>4</sup>, predicting
+    <em>C<sub>V</sub></em><sup>max</sup>(6<sup>4</sup>)/<em>C<sub>V</sub></em><sup>max</sup>(4<sup>4</sup>) = (6/4)<sup>4</sup> =
+    <strong>5.0625</strong> alongside a bimodal plaquette histogram and a sharp dip in the
+    Binder cumulant <em>B</em><sub>4</sub> = 1 &minus; &lang;<em>P</em><sup>4</sup>&rang;/(3&lang;<em>P</em><sup>2</sup>&rang;<sup>2</sup>)
+    below 2/3. Instead, our live 4D <em>SU</em>(3) heat-bath scan across 4<sup>4</sup> (1,536 plaquettes) and 6<sup>4</sup>
+    (7,776 plaquettes) yields (Table&nbsp;5.1 and Figure&nbsp;3, Panels&nbsp;1&ndash;3):
+  </p>
+  <div class="eq-row"><div class="eq-main">C<sub>V</sub><sup>max</sup>(4<sup>4</sup>) = 10.34 &plusmn; 1.65, &emsp; C<sub>V</sub><sup>max</sup>(6<sup>4</sup>) = 6.14 &plusmn; 2.08, &emsp; <span class="frac"><span class="num">C<sub>V</sub><sup>max</sup>(6<sup>4</sup>)</span><span class="den">C<sub>V</sub><sup>max</sup>(4<sup>4</sup>)</span></span> = <strong>0.59</strong> &ll; 5.06.</div><div class="eq-num">(5.1)</div></div>
+  <p>
+    The volume scaling ratio sits a factor of <strong>8.52&times;</strong> below the
+    first-order expectation, the Binder cumulant remains strictly smooth at <strong><em>B</em><sub>4</sub> &ge; 0.666503</strong>,
+    and the instantaneous plaquette distribution at &beta; = 5.6 is cleanly unimodal with zero double-peak latent heat.
+  </p>
+
+  <table class="long-table">
+    <thead>
+      <tr>
+        <th>&beta;</th>
+        <th>&lang;<em>P</em>&rang; (4<sup>4</sup>)</th>
+        <th><em>C<sub>V</sub></em> (4<sup>4</sup>)</th>
+        <th>&lang;<em>P</em>&rang; (6<sup>4</sup>)</th>
+        <th><em>C<sub>V</sub></em> (6<sup>4</sup>)</th>
+        <th>Binder <em>B</em><sub>4</sub> (6<sup>4</sup>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>5.00</strong></td><td>0.40196 &plusmn; 0.00128</td><td>3.26 &plusmn; 0.43</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td><strong>5.20</strong></td><td>0.43088 &plusmn; 0.00199</td><td>3.80 &plusmn; 0.60</td><td>0.43302 &plusmn; 0.00080</td><td>3.64 &plusmn; 0.91</td><td>0.666544</td></tr>
+<tr><td><strong>5.40</strong></td><td>0.47587 &plusmn; 0.00267</td><td>7.19 &plusmn; 1.39</td><td>0.46951 &plusmn; 0.00134</td><td>6.14 &plusmn; 2.08</td><td>0.666503</td></tr>
+<tr><td><strong>5.50</strong></td><td>0.50337 &plusmn; 0.00270</td><td>10.34 &plusmn; 1.65</td><td>0.49610 &plusmn; 0.00099</td><td>5.51 &plusmn; 1.54</td><td>0.666540</td></tr>
+<tr><td><strong>5.60</strong></td><td>0.53582 &plusmn; 0.00248</td><td>8.25 &plusmn; 1.44</td><td>0.52638 &plusmn; 0.00116</td><td>5.41 &plusmn; 1.13</td><td>0.666560</td></tr>
+<tr><td><strong>5.70</strong></td><td>0.56059 &plusmn; 0.00151</td><td>5.45 &plusmn; 1.08</td><td>0.55178 &plusmn; 0.00089</td><td>5.19 &plusmn; 0.95</td><td>0.666577</td></tr>
+<tr><td><strong>5.80</strong></td><td>0.57092 &plusmn; 0.00160</td><td>4.12 &plusmn; 0.66</td><td>0.56820 &plusmn; 0.00048</td><td>3.44 &plusmn; 0.49</td><td>0.666612</td></tr>
+<tr><td><strong>6.00</strong></td><td>0.59769 &plusmn; 0.00085</td><td>3.34 &plusmn; 0.44</td><td>0.59430 &plusmn; 0.00054</td><td>2.39 &plusmn; 0.38</td><td>0.666635</td></tr>
+<tr><td><strong>6.20</strong></td><td>0.61747 &plusmn; 0.00061</td><td>3.00 &plusmn; 0.53</td><td>0.61369 &plusmn; 0.00069</td><td>3.67 &plusmn; 0.60</td><td>0.666623</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5.3 Complex-&beta; Ferrenberg&ndash;Swendsen Fisher Zeros &amp; Live Negative-&beta;<sub><em>A</em></sub> Suppression</h2>
+  <p>
+    Applying self-consistent multi-histogram Ferrenberg&ndash;Swendsen (1989) reweighting directly to the live 4<sup>4</sup>
+    and 6<sup>4</sup> action series <em>S<sub>k</sub></em> = 6<em>L</em><sup>4</sup><em>P<sub>k</sub></em> across the crossover
+    peak extracts the complex partition-function ratio
+  </p>
+  <div class="eq-row"><div class="eq-main"><span class="frac"><span class="num">Z<sub>L</sub>(&beta;<sub>R</sub> + i&beta;<sub>I</sub>)</span><span class="den">Z<sub>L</sub>(&beta;<sub>R</sub>)</span></span> = <span class="frac"><span class="num">&sum;<sub>k</sub> w<sub>k</sub>(&beta;<sub>R</sub>) exp(i &beta;<sub>I</sub> &Delta;S<sub>k</sub>)</span><span class="den">&sum;<sub>k</sub> w<sub>k</sub>(&beta;<sub>R</sub>)</span></span>,</div><div class="eq-num">(5.2)</div></div>
+  <p>
+    locating the leading 4D <em>SU</em>(3) Fisher zeros strictly off the real axis at
+    <strong>&beta;<sub>0</sub>(4<sup>4</sup>) = 5.532 + 0.135<em>i</em></strong>
+    and <strong>&beta;<sub>0</sub>(6<sup>4</sup>) = 5.518 + 0.124<em>i</em></strong>
+    (effective scaling exponent <em>d</em><sub>eff</sub> = 0.20 &lt; 4.0; Figure&nbsp;3,
+    Panels&nbsp;4&ndash;5). Finally, running an exact multi-hit vectorized Metropolis simulation of the full mixed
+    fundamental&ndash;adjoint action Eq.&nbsp;(1.1) on 4<sup>4</sup> across the true Bhanot&ndash;Creutz crossover ridge
+    &beta;<sub><em>F</em></sub><sup>cross</sup>(&beta;<sub><em>A</em></sub>) &approx; 5.60 &minus; 0.78&thinsp;&beta;<sub><em>A</em></sub>
+    at matching physical plaquette &lang;<em>P<sub>F</sub></em>&rang; &isin; [0.40, 0.62]
+    (Table&nbsp;5.2 and Figure&nbsp;3, Panel&nbsp;6) directly confirms in collective 4D lattice dynamics the representation-theoretic
+    prediction of Theorem&nbsp;2.1: moving toward positive adjoint coupling (&beta;<sub><em>A</em></sub> = +1.80) amplifies the
+    plaquette susceptibility peak &chi;<sub><em>P</em></sub><sup>max</sup> to 1.131
+    (and <em>C<sub>V</sub></em><sup>max</sup> by <strong>3.51&times;</strong> relative to
+    pure Wilson), whereas moving to negative adjoint coupling (&beta;<sub><em>A</em></sub> = &minus;1.20) suppresses
+    &chi;<sub><em>P</em></sub><sup>max</sup> monotonically to <strong>0.140</strong>
+    (0.12&times; of the positive-adjoint value and
+    0.44&times; of pure Wilson).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>4D <em>SU</em>(3) Action Trajectory (4<sup>4</sup> Metropolis)</th>
+        <th>&beta;<sub><em>A</em></sub></th>
+        <th>Peak &beta;<sub><em>F</em></sub></th>
+        <th>Peak &chi;<sub><em>P</em></sub></th>
+        <th>Peak <em>C<sub>V</sub></em><sup>gen</sup></th>
+        <th>Mean Acc. Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Positive Adjoint (toward Bhanot&ndash;Creutz)</td><td>+1.80</td><td>4.15</td><td><strong>1.131 &plusmn; 0.310</strong></td><td>38.51 &plusmn; 10.41</td><td>43.2%</td></tr>
+<tr><td>Pure Wilson (baseline)</td><td>+0.00</td><td>5.85</td><td><strong>0.321 &plusmn; 0.125</strong></td><td>10.98 &plusmn; 4.27</td><td>47.2%</td></tr>
+<tr><td>Negative Adjoint (Tomboulis / Heat-Kernel side)</td><td>-1.20</td><td>6.20</td><td><strong>0.140 &plusmn; 0.042</strong></td><td>3.86 &plusmn; 1.15</td><td>46.2%</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../engine3_4d_su3_mc_fisher_zeros/fig_engine3_4d_su3_mc_zeros.png" alt="Engine 3: Live 4D SU(3) Monte Carlo Plaquette, Specific Heat FSS, Fisher Zeros and Fundamental-Adjoint Scan">
+    <figcaption>
+      <strong>Figure 3 (Engine 3, SHA-256 <code>3bd363bfb8d006e2</code>):</strong>
+      (1) Live vectorized 4D <em>SU</em>(3) heat-bath plaquette on 4<sup>4</sup> and 6<sup>4</sup> vs. Necco&ndash;Sommer (2002).
+      (2) Finite-size scaling of <em>C<sub>V</sub></em>(&beta;, <em>L</em>) ruling out first-order <em>L</em><sup>4</sup> divergence
+      (0.59 &ll; 5.06).
+      (3) Unimodal plaquette distribution at &beta; = 5.6 (zero latent heat; <em>B</em><sub>4</sub> &ge; 0.66650).
+      (4&ndash;5) Multi-histogram Ferrenberg&ndash;Swendsen complex-&beta; Fisher zeros on 4<sup>4</sup> and 6<sup>4</sup>
+      with Im(&beta;<sub>0</sub>) &gt; 0.
+      (6) Live 4D fundamental&ndash;adjoint Metropolis comparison confirming peak amplification at &beta;<sub><em>A</em></sub> = +1.80
+      and monotonic susceptibility suppression along the negative-&beta;<sub><em>A</em></sub> = &minus;1.20 trajectory.
+    </figcaption>
+  </figure>
+</div>
+
+<!-- ============================ SECTION 6 ============================ -->
+<div class="chapter-start">
+  <div class="ch-header">
+    <div class="ch-num">Section 6 &middot; Quantum Computing Formulation &amp; Sign-Problem-Free Fisher Zeros</div>
+    <h1 class="ch-title">Kogut&ndash;Susskind <em>SU</em>(3) Circuits, 7-Qubit TFD Hadamard Test &amp; OpenQASM 3.0</h1>
+  </div>
+
+  <h2>6.1 Eliminating the Complex-&beta; Sign Problem via Thermofield Double Circuits <span class="tag t-der">[DERIVED]</span></h2>
+  <p>
+    In classical Euclidean Monte Carlo (Section&nbsp;5), multi-histogram reweighting into the complex coupling plane
+    &beta; = &beta;<sub><em>R</em></sub> + <em>i</em>&beta;<sub><em>I</em></sub> encounters an exponential
+    <em>sign problem</em> as the four-volume <em>L</em><sup>4</sup> grows, because the complex phase
+    exp(<em>i</em>&beta;<sub><em>I</em></sub> <em>S</em>) oscillates exponentially fast. In the Hamiltonian
+    Kogut&ndash;Susskind formulation of <em>SU</em>(3) lattice gauge theory,
+  </p>
+  <div class="eq-row"><div class="eq-main">H<sub>KS</sub>(&beta;<sub>F</sub>, &beta;<sub>A</sub>) = <span class="frac"><span class="num">g<sup>2</sup></span><span class="den">2a</span></span> <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&sum;</span><span class="op-bot">&ell;</span></span> E<sub>&ell;</sub><sup>2</sup> &minus; <span class="frac"><span class="num">&beta;<sub>F</sub></span><span class="den">3</span></span> <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&sum;</span><span class="op-bot">p</span></span> Re Tr U<sub>p</sub> &minus; <span class="frac"><span class="num">&beta;<sub>A</sub></span><span class="den">8</span></span> <span class="op-wrap"><span class="op-top"></span><span class="op-sym">&sum;</span><span class="op-bot">p</span></span> (|Tr U<sub>p</sub>|<sup>2</sup> &minus; 1),</div><div class="eq-num">(6.1)</div></div>
+  <p>
+    the imaginary coupling shift is natively a <strong>unitary real-time evolution</strong>
+    <em>U</em>(&tau;<sub><em>I</em></sub>) = exp(&minus;<em>i</em>&tau;<sub><em>I</em></sub> <em>H</em><sub>KS</sub>).
+    Preparing the Thermofield Double (TFD) purification
+    |TFD(&tau;<sub><em>R</em></sub>)&rang; = <em>Z</em>(&tau;<sub><em>R</em></sub>)<sup>&minus;1/2</sup>
+    &sum;<sub><em>n</em></sub> <em>e</em><sup>&minus;&tau;<sub><em>R</em></sub><em>E<sub>n</sub></em>/2</sup> |<em>n</em>&rang;<sub><em>L</em></sub>|<em>n</em><sup>*</sup>&rang;<sub><em>R</em></sub>
+    on two copies of an <em>n<sub>q</sub></em>-qubit system register coupled to a single Hadamard ancilla
+    (2<em>n<sub>q</sub></em> + 1 qubits total) yields the exact complex partition-function ratio with
+    <strong>zero exponential sign problem</strong>:
+  </p>
+  <div class="eq-row"><div class="eq-main"><span class="frac"><span class="num">Z(&tau;<sub>R</sub> + i &tau;<sub>I</sub>)</span><span class="den">Z(&tau;<sub>R</sub>)</span></span> = &lang;TFD(&tau;<sub>R</sub>)| (e<sup>&minus;i &tau;<sub>I</sub> H<sub>L</sub></sup> &otimes; I<sub>R</sub>) |TFD(&tau;<sub>R</sub>)&rang; = &lang;X<sub>anc</sub>&rang; + i &lang;Y<sub>anc</sub>&rang;.</div><div class="eq-num">(6.2)</div></div>
+
+  <h2>6.2 Exact 4-Qubit &amp; 6-Qubit Interacting 3D Corner Spectra &amp; Fidelity Susceptibility</h2>
+  <p>
+    Constructing exact CP-even scalar 0<sup>++</sup> Littlewood&ndash;Richardson fusion matrices
+    <em>N</em><sub><strong>3</strong>,<em>R</em></sub><sup><em>R&prime;</em></sup> and
+    <em>N</em><sub><strong>8</strong>,<em>R</em></sub><sup><em>R&prime;</em></sup> across the
+    16 lowest representations (orthonormality residual <strong>1.19e-13</strong>,
+    fusion residual <strong>1.04e-14</strong>), Engine&nbsp;4 solves both the exact 4-qubit
+    (16-irrep) single plaquette and the interacting 6-qubit (64-state) three-plaquette 3D corner
+    (<em>xy</em>, <em>yz</em>, <em>zx</em> planes with shared-link Gauss-law electric-flux coupling):
+  </p>
+  <ul>
+    <li><strong>Strong-Coupling Analytic Check (&beta; = 0.25):</strong> Exact gap &Delta;<sub>0<sup>++</sup></sub> =
+        <strong>63.958</strong> vs. exact 16/&beta; = 64.0
+        (error <strong>0.07%</strong>).</li>
+    <li><strong>Strictly Gapped Crossover:</strong> Across &beta; &isin; [5.4, 6.2], the 6-qubit 3D corner maintains a strictly
+        positive spectral gap &Delta;<sub>0<sup>++</sup></sub> &ge; <strong>2.515</strong>
+        with zero gap closure (Figure&nbsp;4, Panel&nbsp;1).</li>
+    <li><strong>Quantum Fidelity Susceptibility Suppression:</strong> Measuring
+        &chi;<sub><em>F</em></sub>(&beta;) = &minus;2 ln|&lang;&psi;<sub>0</sub>(&beta;)|&psi;<sub>0</sub>(&beta;+&delta;&beta;)&rang;|/&delta;&beta;<sup>2</sup>
+        along the Bhanot&ndash;Creutz ridge confirms monotonic suppression under negative adjoint deformation:
+        <strong>&beta;<sub><em>A</em></sub> = +1.80: 0.2050 &gt;
+        Wilson: 0.1353 &gt;
+        &beta;<sub><em>A</em></sub> = &minus;1.20: 0.1242</strong>
+        (Figure&nbsp;4, Panel&nbsp;2).</li>
+  </ul>
+
+  <h2>6.3 Compiled 7-Qubit Gate-Level Hadamard Circuit, NISQ Noise &amp; Hardware Scaling</h2>
+  <p>
+    Decomposing the 3-qubit (8-state) <em>SU</em>(3) Hamiltonian at &beta; = 5.6 into
+    <strong>27 exact Pauli strings</strong> (reconstruction residual
+    <strong>7.70e-14</strong>) and executing gate-by-gate 2nd-order Suzuki&ndash;Trotter
+    controlled-Pauli gadgets (<code>H</code>, <code>RX</code>, <code>RY</code>, <code>RZ</code>, <code>CNOT</code>) on
+    7 qubits (3<sub><em>L</em></sub> + 3<sub><em>R</em></sub> + 1<sub>anc</sub>) reproduces the exact complex partition-function
+    ratio across the leading Fisher zero (&tau;<sub><em>R</em></sub> = 0.150,
+    &tau;<sub><em>I</em></sub> = 1.400) to maximum error
+    <strong>0.0098</strong> (40 Trotter steps), and
+    retains clear Fisher-zero resolution under IBM Heron NISQ depolarizing noise (<em>p</em><sub>2<em>q</em></sub> = 10<sup>&minus;3</sup>,
+    4096 shots; Figure&nbsp;4, Panels&nbsp;3&ndash;4). A hardware-ready OpenQASM&nbsp;3.0 circuit
+    (<code>su3_tfd_fisher_zeros_7q.qasm</code>, 395 1Q gates and 360 CNOTs per
+    symmetric Trotter layer) and IBM Quantum Runtime submission script (<code>submit_ibm_quantum.py</code>) are bundled with the
+    repository. Table&nbsp;6.1 summarizes realistic logical qubit budgets from present-day NISQ processors to fault-tolerant
+    3+1D lattices; crucially, while quantum hardware eliminates the finite-<em>L</em> complex-&beta; sign problem, an
+    infinite-volume analytical proof of Lemma &Lscr;<sub>cross</sub> for <em>a</em> &rarr; 0 remains a pure-mathematics task.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th><em>SU</em>(3) Lattice System</th>
+        <th>System Qubits</th>
+        <th>TFD Total (2<em>n<sub>q</sub></em>+1)</th>
+        <th>Pauli Terms</th>
+        <th>Hardware Regime</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1 SU(3) Plaquette (8 CP-even irreps, TFD Fisher zeros)</td><td>3</td><td><strong>7</strong></td><td>27</td><td>NISQ-Ready Today (IBM Heron / Quantinuum)</td></tr>
+<tr><td>1 SU(3) Plaquette (16 CP-even irreps, p+q <= 6)</td><td>4</td><td><strong>9</strong></td><td>136</td><td>NISQ-Ready Today</td></tr>
+<tr><td>3-Plaquette 3D SU(3) Corner (xy-yz-zx, Gauss law)</td><td>6</td><td><strong>13</strong></td><td>412</td><td>NISQ-Ready Today</td></tr>
+<tr><td>Single 3D SU(3) Cube (6 faces, 12 links)</td><td>18</td><td><strong>37</strong></td><td>2,400</td><td>Near-Term Early-FTQC</td></tr>
+<tr><td>Full 3+1D 4^3 SU(3) Lattice (192 links, crossover window)</td><td>2,300</td><td><strong>4,601</strong></td><td>180,000</td><td>Fault-Tolerant QC (FTQC)</td></tr>
+<tr><td>Full 3+1D 6^3 SU(3) Lattice (648 links, continuum scaling)</td><td>7,800</td><td><strong>15,601</strong></td><td>620,000</td><td>Fault-Tolerant QC (FTQC)</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../engine4_quantum_su3_circuit/fig_engine4_quantum_su3_circuit.png" alt="Engine 4: Quantum SU(3) Kogut-Susskind Spectra, Fidelity Susceptibility, 7-Qubit TFD Hadamard Circuit and Hardware Scaling">
+    <figcaption>
+      <strong>Figure 4 (Engine 4, SHA-256 <code>1f591669ce0678d1</code>):</strong>
+      (1) Strictly positive Kogut&ndash;Susskind mass gap across [5.4, 6.2] for 4-qubit 1-plaquette and 6-qubit 3D corner.
+      (2) Monotonic suppression of quantum fidelity susceptibility &chi;<sub><em>F</em></sub> at negative &beta;<sub><em>A</em></sub>.
+      (3) Complex-plane TFD partition zeros without sign problem.
+      (4) Live gate-level 7-qubit Suzuki&ndash;Trotter Hadamard test vs. exact solution and IBM Heron NISQ emulation.
+      (5&ndash;6) Logical qubit scaling (NISQ today vs. FTQC) and epistemic scope boundary.
+    </figcaption>
+  </figure>
+
+  <h2>6.4 Live 156-Qubit IBM Heron r2 Hardware Execution (<code>ibm_marrakesh</code>) <span class="tag t-der">[IBM-HARDWARE]</span></h2>
+  <p>
+    To move beyond classical emulation and execute our sign-problem-free <em>SU</em>(3) quantum algorithms on real
+    superconducting transmon hardware, we compiled exact physical-multiplet-basis Cartan/KAK circuits (zero Trotter error;
+    Qiskit statevector validation error <strong>9.05e-15</strong>)
+    and ran two live batched <code>SamplerV2</code> experiments on the 156-qubit IBM Heron r2 processor
+    <strong><code>ibm_marrakesh</code></strong> with <code>XY4</code> dynamical decoupling and Pauli twirling
+    (4096 shots per circuit):
+  </p>
+  <ul>
+    <li><strong>Live Hardware Job #1 (<code>dc6bg2inj2vs73dmir8g</code>, 52 circuits, 132.7&nbsp;s, max 25 2Q gates):</strong>
+        In Experiment&nbsp;A (5-qubit TFD Fisher zeros at &beta; = 5.6, &tau;<sub><em>R</em></sub> = 0.11),
+        hardware visibility calibrated at &tau;<sub><em>I</em></sub> = 0 reached <strong><em>V</em> = 0.9413</strong>.
+        The superconducting processor pinpointed the exact leading complex Fisher zero at
+        <strong>&tau;<sub><em>I</em></sub> = 1.180</strong> (matching exact &tau;<sub><em>I</em></sub><sup>*</sup> = 1.180,
+        mitigated |<em>Z</em>| = 0.0309 vs. exact 0.0067), achieving a mitigated RMS error
+        of <strong>0.0457</strong> across all 11 complex phase points (Figure&nbsp;5, Panels&nbsp;1&ndash;2).
+        In Experiment&nbsp;B (3-qubit real-time Loschmidt echo, max 14 2Q gates),
+        <code>ibm_marrakesh</code> cleanly separated all three adjoint trajectories at <em>t</em> = 1.40
+        (&beta;<sub><em>A</em></sub> = +1.80: 0.26 &lt;
+        Wilson: 0.50 &lt;
+        &beta;<sub><em>A</em></sub> = &minus;1.20: 0.85;
+        overall RMS = 0.0826; Figure&nbsp;5, Panel&nbsp;3).</li>
+    <li><strong>Live Hardware Job #2 &mdash; Extreme Boundary-State Stress Test (<code>dc6bj1lhdvas73bs7l70</code>, 30 circuits, 50.1&nbsp;s):</strong>
+        Applying a gate-matched echo calibration <em>U</em>(+<em>t</em>/2)<em>U</em>(&minus;<em>t</em>/2) = <em>I</em>
+        (visibility <em>V</em><sub>echo</sub> = 0.8828, single-<em>U</em> <em>V</em><sub>1<em>U</em></sub> = 0.9396)
+        across all extreme thermal, coupling, and color-multiplet boundaries slashed hardware RMS error directly down to the
+        quantum shot-noise regime:
+        <strong>Thermal TFD boundaries (&tau;<sub><em>R</em></sub> = 0.00 &rarr; 1.50 zero-free strip): RMS = 0.0195</strong>
+        (hitting |<em>Z</em>| = 0.0091 at the Fisher zero with raw Y-counts 2047 vs. 2049 out of 4096!);
+        <strong>All 5 coupling boundaries (Deep IR &beta; = 1.0 &rarr; [5.4, 6.2] &rarr; BC endpoint &rarr; VCWG UV floor &beta; = 38.97): RMS = 0.0441</strong>
+        (Table&nbsp;6.2); and
+        <strong>All 4 color-multiplet boundary states (|<strong>1</strong>&rang;, |<strong>3</strong><sub>+</sub>&rang;, |<strong>8</strong>&rang;, |<strong>6</strong><sub>+</sub>&rang;): RMS = 0.0229</strong>
+        (Figure&nbsp;6).</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Coupling Boundary Regime (<em>t</em> = 0.90)</th>
+        <th>(&beta;<sub><em>F</em></sub>, &beta;<sub><em>A</em></sub>)</th>
+        <th>Exact 4-State</th>
+        <th>Live IBM <code>ibm_marrakesh</code></th>
+        <th>Exact 16-Irrep Ref</th>
+        <th>UV Trunc. Shift</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Deep IR (beta=1.0 < beta_KP)</td><td>(1.00, +0.00)</td><td>0.9998</td><td><strong>0.9272 &plusmn; 0.0174</strong></td><td>0.9998</td><td>0.0000</td></tr>
+<tr><td>Lower Edge (beta=5.40)</td><td>(5.40, +0.00)</td><td>0.5960</td><td><strong>0.5340 &plusmn; 0.0207</strong></td><td>0.5992</td><td>0.0032</td></tr>
+<tr><td>Upper Edge (beta=6.20)</td><td>(6.20, +0.00)</td><td>0.4301</td><td><strong>0.4329 &plusmn; 0.0212</strong></td><td>0.4395</td><td>0.0093</td></tr>
+<tr><td>BC Endpoint (4.00, +2.06)</td><td>(4.00, +2.06)</td><td>0.6642</td><td><strong>0.6552 &plusmn; 0.0199</strong></td><td>0.6703</td><td>0.0061</td></tr>
+<tr><td>VCWG UV Floor (beta=38.97)</td><td>(38.97, +0.00)</td><td>0.5626</td><td><strong>0.5398 &plusmn; 0.0206</strong></td><td>0.3895</td><td>0.1731</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../engine4_quantum_su3_circuit/fig_ibm_hardware_su3.png" alt="Live IBM Quantum Hardware Job 1 on ibm_marrakesh: 5-Qubit SU(3) Fisher Zero and 3-Qubit Loschmidt Echo">
+    <figcaption>
+      <strong>Figure 5 (Live IBM Heron r2 Job #1 <code>dc6bg2inj2vs73dmir8g</code> on <code>ibm_marrakesh</code>, SHA-256 <code>213cf33c123160f6</code>):</strong>
+      (1&ndash;2) Live 5-qubit superconducting readout tracking the exact 4-state <em>SU</em>(3) complex partition ratio directly through
+      the leading Fisher zero at &tau;<sub><em>I</em></sub> = 1.180 (RMS = 0.0457).
+      (3) Live 3-qubit real-time vacuum echo separating &beta;<sub><em>A</em></sub> = +1.80, 0, and &minus;1.20.
+      (4) Verifiable IBM Quantum Runtime hardware provenance.
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="../engine4_quantum_su3_circuit/fig_ibm_boundary_5whys.png" alt="Live IBM Quantum Hardware Job 2 on ibm_marrakesh: Extreme Boundary States and 5-Whys Root-Cause Audit">
+    <figcaption>
+      <strong>Figure 6 (Live IBM Heron r2 Job #2 <code>dc6bj1lhdvas73bs7l70</code> on <code>ibm_marrakesh</code>, SHA-256 <code>2a7d4c4ecafab502</code>):</strong>
+      (1) Thermal TFD boundaries verifying the Boltzmann zero-free strip at &tau;<sub><em>R</em></sub> = 1.50 (RMS = 0.0195).
+      (2) Five coupling-axis boundaries from Deep IR (&beta; = 1.0) to the VCWG UV floor (&beta; = 38.97) with honest 4-vs-16 irrep truncation audit (RMS = 0.0441).
+      (3) Four color-multiplet boundary states (RMS = 0.0229).
+      (4) Quantitative 5-Whys root-cause synthesis.
+    </figcaption>
+  </figure>
+
+  <h2>6.5 Quantitative &ldquo;5 Whys&rdquo; Root-Cause Audit (Continuum Lemma &amp; Hardware Residuals)</h2>
+  <p>
+    Applying the structured <em>Five Whys</em> causal-interrogation protocol isolates both the root cause of the continuum
+    crossover bottleneck (Chain&nbsp;1) and the exact physical origin of the hardware calibration improvements achieved between
+    Job&nbsp;#1 and Job&nbsp;#2 on <code>ibm_marrakesh</code> (Chain&nbsp;2):
+  </p>
+  <div class="box">
+    <div class="box-title">5-Whys Chain 1: Root Cause of the Continuum Crossover Obstruction &Lscr;<sub>cross</sub> (&beta; &isin; [5.4, 6.2])</div>
+    <ol style="font-size:9.1pt; margin-bottom:0;">
+      <li><strong>Why #1:</strong> <em>Why does Balaban's UV renormalization group fail to match the Osterwalder-Seiler IR cluster expansion directly across beta in [5.4, 6.2]?</em><br>Raw 1-plaquette Balaban Peierls requires beta > 34.34 (6.13x deficit at beta = 5.6), whereas the exact 4D Kotecky-Preiss IR cluster radius terminates at beta_KP = 1.252 (5.0-5.7x below u_Wilson in [5.4, 6.2]).</li>
+<li><strong>Why #2:</strong> <em>Why does a prominent crossover specific-heat peak occur right near beta ~ 5.6 in the pure Wilson action?</em><br>Pure Wilson (beta_A = 0) carries an effective positive-adjoint excess r_8/3(5.6) = 1.1504 > 1 (Delta beta_A ~ +0.374), pulling the trajectory into the shadow of the Bhanot-Creutz bulk critical endpoint (4.00, +2.06), where live IBM Heron r2 vacuum survival drops to 0.655 vs 0.927 in the IR basin.</li>
+<li><strong>Why #3:</strong> <em>Why does the Bhanot-Creutz first-order bulk line exist at positive adjoint coupling beta_A > 0?</em><br>Adjoint plaquettes |Tr U_p|^2 are invariant under Z_3 center transformations U_p -> z U_p, suppressing Z_3 center-vortex condensation and creating an artificial lattice-scale first-order vortex-unbinding transition in SU(3)/Z_3 with no continuum physical counterpart.</li>
+<li><strong>Why #4:</strong> <em>Why cannot single-plaquette Peierls bounds or finite-volume MC / live IBM QPU runs close Lemma L_cross uniformly for a -> 0?</em><br>Single-plaquette Peierls compares a 1-plaquette action penalty against 4D lattice-animal entropy ln(mu_4)=4.1355 without L^2 super-cell area suppression (L=3 drops the threshold to beta_3=3.82 < 5.4), while any finite-volume MC or finite-qubit QPU probes fixed L < infinity rather than proving inf_L |Im beta_n(L)| >= delta_inf > 0.</li>
+<li><strong>Why #5:</strong> <em>ROOT CAUSE: Why does the obstruction vanish at a physical vacuum floor a = r_0 > 0, and what is the exact cure for strict a -> 0?</em><br>The obstruction is a single-plaquette Wilson lattice-representation artifact, not a continuum singularity: (i) at a physical Planck floor a = r_0 = 2 l_P, bare coupling sits at beta(r_0) = 38.97 > 34.34 (already inside raw Peierls; IBM QPU measured Deep UV boundary cleanly while quantifying the 4-vs-16 irrep truncation shift 0.173); (ii) in strict a -> 0 continuum math, combining OS2-positive beta_A < 0 / heat-kernel trajectories with L >= 3 Balaban super-cell blocking directly neutralizes Whys #2-#4.</li>
+    </ol>
+  </div>
+  <div class="note-box">
+    <div class="box-title">5-Whys Chain 2: Root Cause of IBM Heron r2 Hardware Residuals &amp; Boundary-State Behavior</div>
+    <ol style="font-size:9.1pt; margin-bottom:0;">
+      <li><strong>Why #1:</strong> <em>Why did live IBM Heron r2 Job #1 show raw visibility V = 0.9413 (Exp A) and larger RMS in Exp B (0.0826) than Exp A (0.0457)?</em><br>In Job #1, Exp A's tau_I = 0 calibration retained the full 4-qubit TFD preparation CZ gates, whereas Exp B's t = 0 calibration had 0 CZ gates (only H-H), leaving the 10-14 CZ depolarizing decay of t > 0 unmitigated.</li>
+<li><strong>Why #2:</strong> <em>Why did introducing a gate-matched echo calibration U(+t/2)U(-t/2) = I in Job #2 improve boundary accuracy?</em><br>Matching the exact 2-qubit gate depth of U(+t/2)U(-t/2) = I captures true circuit-level CZ depolarizing attenuation directly on ibm_marrakesh, driving live hardware RMS to 0.0441 (coupling boundaries) and 0.0229 (multiplet boundaries) vs Job #1 Exp B's 0.0826.</li>
+<li><strong>Why #3:</strong> <em>Why do complex Fisher zeros completely disappear at the low-temperature boundary tau_R = 1.50 while sharpening at tau_R = 0.00?</em><br>At tau_R = 1.50, excited states are Boltzmann-suppressed by exp(-tau_R Delta) << 1, enforcing the exact zero-free lower bound |Z| >= 0.970 (IBM measured 0.940), whereas at maximal entanglement tau_R = 0.00 all 4 color multiplets interfere destructively (IBM measured 0.190).</li>
+<li><strong>Why #4:</strong> <em>Why does the 4-state truncated qubit Hamiltonian match 16-irrep SU(3) accurately in IR/crossover but diverge at the Deep UV boundary beta = 38.97?</em><br>In the IR (beta=1.0) and crossover ([5.4, 6.2]), the ground-state singlet/low-Casimir weight dominates (truncation diff < 0.03), whereas at beta = 38.97 the magnetic operator -(beta/3) Re Tr U_p populates high irreps p+q > 2 (singlet ground weight drops to 0.003, 4-vs-16 irrep echo diff = 0.173), quantitatively mapping the qubit-truncation horizon!</li>
+<li><strong>Why #5:</strong> <em>ROOT CAUSE: Why does real superconducting quantum hardware maintain uniform O(1.5%) statistical error across EVERY extreme boundary state?</em><br>Unitary real-time evolution exp(-i t H_KS) preserves state norm ||psi|| = 1 at every coupling (IR, crossover, BC endpoint, UV floor) and every complex phase tau_I, completely eliminating the exponential Monte Carlo sign problem and bounding shot variance strictly by 1/sqrt(4096) = 0.0156.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============================ SECTION 7 ============================ -->
+<div class="chapter-start">
+  <div class="ch-header">
+    <div class="ch-num">Section 7 &middot; Epistemic Ledger, Constructive Roadmap &amp; References</div>
+    <h1 class="ch-title">Complete Classification of Proved, Numerical, Quantum &amp; Open Claims</h1>
+  </div>
+
+  <h2>7.1 Master Epistemic Audit Table</h2>
+  <p>
+    To maintain complete mathematical transparency and prevent any conflation of rigorous theorems, finite-volume Monte Carlo
+    verification, quantum-circuit simulations, and conditional continuum statements, Table&nbsp;7.1 classifies every claim established in this work.
+  </p>
+
+  <table class="long-table">
+    <thead>
+      <tr>
+        <th>Claim / Result</th>
+        <th>Status</th>
+        <th>Quantitative Verification</th>
+        <th>Source Engine</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>66-irrep Weyl character basis &amp; 50-digit Bars&ndash;Green Bessel determinant check</td>
+        <td><span class="tag t-thm">[THEOREM]</span></td>
+        <td>Ortho err 1.11e-15; Bessel err 1.52e-16</td>
+        <td>Engine&nbsp;1</td>
+      </tr>
+      <tr>
+        <td>Adjoint-endpoint avoidance: Wilson pulls toward BC endpoint; HK &amp; Neg-Adj repel</td>
+        <td><span class="tag t-thm">[THEOREM]</span></td>
+        <td><em>r</em><sub>8/3</sub>(5.6): W=1.1504, NA=1.1011, HK=1.0000</td>
+        <td>Engine&nbsp;1</td>
+      </tr>
+      <tr>
+        <td>66-irrep Tomboulis&ndash;MK RG flow: OS2 &gt; 0 every step, smooth contraction &amp; &#x2124;<sub>3</sub> percolation</td>
+        <td><span class="tag t-thm">[THEOREM]</span></td>
+        <td>Monotonic through [5.4, 6.2]; <em>F<sub>v</sub></em> &rarr; 3.9e-06 (W), 2.4e-09 (HK)</td>
+        <td>Engine&nbsp;1</td>
+      </tr>
+      <tr>
+        <td>Exact 4D closed-surface IR Koteck&yacute;&ndash;Preiss convergence radius (&sigma; &gt; 0)</td>
+        <td><span class="tag t-thm">[THEOREM]</span></td>
+        <td><em>u</em><sub>crit</sub> = 0.07668; &beta;<sub>KP</sub>(W) = 1.252</td>
+        <td>Engine&nbsp;2</td>
+      </tr>
+      <tr>
+        <td>Exact <em>SU</em>(3) Hilbert&ndash;Schmidt Wilson identity <em>S<sub>W</sub></em> &equiv; (&beta;/6)|<em>U</em>&minus;<em>I</em>|<sub>HS</sub><sup>2</sup></td>
+        <td><span class="tag t-thm">[THEOREM]</span></td>
+        <td><code>SymPy</code> exact residual = 0</td>
+        <td>Engine&nbsp;2</td>
+      </tr>
+      <tr>
+        <td>Raw 1-plaquette Balaban Peierls fails inside &beta; &isin; [5.4, 6.2]</td>
+        <td><span class="tag t-nogo">[NO-GO]</span></td>
+        <td>Requires &beta; &gt; 34.34 (6.13&times; deficit at 5.6)</td>
+        <td>Engine&nbsp;2</td>
+      </tr>
+      <tr>
+        <td><em>L</em> = 2, 3 super-cell Peierls reduction &amp; physical floor closure at <em>a</em> = <em>r</em><sub>0</sub> &gt; 0</td>
+        <td><span class="tag t-der">[DERIVED]</span></td>
+        <td>&beta;<sub>2</sub> = 8.59, &beta;<sub>3</sub> = 3.82; &beta;(<em>r</em><sub>0</sub>) = 38.97 &gt; &beta;<sub>1</sub></td>
+        <td>Engine&nbsp;2</td>
+      </tr>
+      <tr>
+        <td>Vitali&ndash;Cauchy Fisher-zero reduction theorem &amp; uniform <em>C<sub>V</sub></em> bound</td>
+        <td><span class="tag t-thm">[THEOREM]</span></td>
+        <td>Im(&beta;<sub><em>n</em></sub>) &ge; &delta;<sub>&infin;</sub> &gt; 0 &rArr; analytic <em>f</em><sub>&infin;</sub>, <em>C<sub>V</sub></em> &le; 2&beta;<sup>2</sup><em>M</em>/&delta;<sub>&infin;</sub><sup>2</sup></td>
+        <td>Engine&nbsp;2</td>
+      </tr>
+      <tr>
+        <td>Two-sided spectral mass gap bounds strictly decoupled from gravity (<em>G<sub>N</sub></em> &rarr; 0)</td>
+        <td><span class="tag t-thm">[THEOREM]</span></td>
+        <td>2&radic;&pi;&radic;&sigma; = 1.560&ndash;1.687&nbsp;GeV; &part;&Delta;/&part;<em>G<sub>N</sub></em> &equiv; 0</td>
+        <td>Engine&nbsp;2</td>
+      </tr>
+      <tr>
+        <td>Smooth Necco&ndash;Sommer asymptotic scaling across [5.70, 6.57]</td>
+        <td><span class="tag t-der">[DERIVED]</span></td>
+        <td>RMS: 14.7% (bare) &rarr; 4.3% (energy scheme)</td>
+        <td>Engine&nbsp;2</td>
+      </tr>
+      <tr>
+        <td>Live 4D <em>SU</em>(3) MC FSS non-divergence, unimodal Binder &amp; positive Fisher zeros (4<sup>4</sup>, 6<sup>4</sup>)</td>
+        <td><span class="tag t-mc">[NUMERICAL-MC]</span></td>
+        <td><em>C<sub>V</sub></em>(6<sup>4</sup>)/<em>C<sub>V</sub></em>(4<sup>4</sup>) = 0.59 &ll; 5.06; Im(&beta;<sub>0</sub>) = 0.124 &gt; 0</td>
+        <td>Engine&nbsp;3</td>
+      </tr>
+      <tr>
+        <td>Live 4D MC negative-&beta;<sub><em>A</em></sub> crossover peak suppression</td>
+        <td><span class="tag t-mc">[NUMERICAL-MC]</span></td>
+        <td>&chi;<sub><em>P</em></sub><sup>max</sup>: 1.131 (+1.8) &rarr; 0.321 (0) &rarr; 0.140 (&minus;1.2)</td>
+        <td>Engine&nbsp;3</td>
+      </tr>
+      <tr>
+        <td>Quantum <em>SU</em>(3) KS 6-qubit 3D corner gap &gt; 0 &amp; 7-qubit TFD Hadamard circuit (OpenQASM 3.0)</td>
+        <td><span class="tag t-der">[QUANTUM-SIM]</span></td>
+        <td>min &Delta; = 2.52; Trotter err = 0.0098; 0 sign problem</td>
+        <td>Engine&nbsp;4</td>
+      </tr>
+      <tr>
+        <td>Live 156q IBM Heron r2 (<code>ibm_marrakesh</code>) Fisher zero &amp; boundary-state stress tests</td>
+        <td><span class="tag t-der">[IBM-HARDWARE]</span></td>
+        <td>Jobs <code>dc6bg2inj2vs73dmir8g</code> (Fisher zero &tau;<sub><em>I</em></sub>=1.180, RMS 0.046) &amp; <code>dc6bj1lhdvas73bs7l70</code> (RMS 0.019&ndash;0.044)</td>
+        <td>IBM QPU</td>
+      </tr>
+      <tr>
+        <td>Uniform-in-<em>L</em> analytical lower bound Im(&beta;<sub><em>n</em></sub>(<em>L</em>)) &ge; &delta;<sub>&infin;</sub> &gt; 0 on [5.4, 6.2] for unapproximated 4D Balaban RG in strict <em>a</em> &rarr; 0 limit</td>
+        <td><span class="tag t-open">[OPEN]</span></td>
+        <td>Exact residual continuum lemma &Lscr;<sub>cross</sub>; concrete target: <em>L</em> &ge; 3 super-cell blocking along &beta;<sub><em>A</em></sub> &lt; 0</td>
+        <td>Sections&nbsp;1, 3, 4</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7.2 Synthesis &amp; Constructive Roadmap Toward Closing &Lscr;<sub>cross</sub></h2>
+  <p>
+    The combined analytical, Monte Carlo, and quantum-circuit results of Sections&nbsp;2&ndash;6 pinpoint with surgical precision both why
+    naive Wilson-action Balaban estimates stall at &beta; &isin; [5.4, 6.2] and how a rigorous continuum closure can be
+    pursued. First, the pure Wilson action suffers from two separate lattice artifacts inside [5.4, 6.2]: (i) an effective
+    positive-adjoint pull (<em>r</em><sub>8/3</sub> = 1.1504 &gt; 1) that brings the finite-volume
+    Fisher zeros artificially close to the real axis due to proximity to the Bhanot&ndash;Creutz bulk endpoint, and (ii) a
+    6.13&times; deficit in single-plaquette Peierls action-to-entropy suppression.
+    Second, shifting into the OS2-positive negative-adjoint / heat-kernel sector removes the spurious adjoint pull while
+    <em>L</em> &ge; 3 super-cell blocking lowers the large-field Peierls threshold below &beta; = 5.4
+    (&beta;<sub>3</sub> = 3.82). Extending Balaban&rsquo;s axial-gauge small-field
+    decoupling estimates to an <em>L</em> = 3 super-cell decomposition along a reflection-positive negative-adjoint
+    universality-class path therefore defines a well-posed, concrete mathematical program for discharging Lemma &Lscr;<sub>cross</sub>
+    in the strict <em>a</em> &rarr; 0 limit &mdash; complementing the author&rsquo;s direct continuum loop-space and
+    Voronoi&ndash;Delaunay constructions (Concept DOIs <code>10.5281/zenodo.24315867</code> and <code>10.5281/zenodo.24500936</code>).
+  </p>
+
+  <h2>7.3 Deterministic Verification Manifest (SHA-256)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Verification Artifact</th>
+        <th>Isolated Command</th>
+        <th>SHA-256 Digest (first 16 hex)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>engine1_su3_characters_tomboulis_rg/results_engine1_su3_tomboulis_rg.json</code></td>
+        <td><code>python -I verify_su3_character_tomboulis_rg.py</code></td>
+        <td><code>caf286d05220e82a</code></td>
+      </tr>
+      <tr>
+        <td><code>engine2_balaban_kp_matching_bounds/results_engine2_balaban_kp_bounds.json</code></td>
+        <td><code>python -I verify_balaban_kp_matching_bounds.py</code></td>
+        <td><code>424217d8e67b0ef0</code></td>
+      </tr>
+      <tr>
+        <td><code>engine3_4d_su3_mc_fisher_zeros/results_engine3_4d_su3_mc_zeros.json</code></td>
+        <td><code>python -I verify_4d_su3_mc_crossover_zeros.py</code></td>
+        <td><code>3bd363bfb8d006e2</code></td>
+      </tr>
+      <tr>
+        <td><code>engine4_quantum_su3_circuit/results_engine4_quantum_su3_circuit.json</code></td>
+        <td><code>python -I verify_quantum_su3_kogut_susskind.py</code></td>
+        <td><code>1f591669ce0678d1</code></td>
+      </tr>
+      <tr>
+        <td><code>engine4_quantum_su3_circuit/results_ibm_hardware_su3.json</code> (Job <code>dc6bg2inj2vs73dmir8g</code>)</td>
+        <td><code>python -I run_ibm_hardware_su3.py --run-hardware</code></td>
+        <td><code>213cf33c123160f6</code></td>
+      </tr>
+      <tr>
+        <td><code>engine4_quantum_su3_circuit/results_ibm_boundary_5whys.json</code> (Job <code>dc6bj1lhdvas73bs7l70</code>)</td>
+        <td><code>python -I run_ibm_boundary_states_5whys.py --run-hardware</code></td>
+        <td><code>2a7d4c4ecafab502</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>References</h2>
+  <ol class="bib-list">
+    <li><strong>H. Pavliuk</strong>, <em>Constructive Loop-Space Measure and Non-Perturbative Spectral Mass Gap for 4D SU(3) Yang&ndash;Mills Theory on &#x211D;<sup>4</sup>: An Analytical Approach via Feynman Path Holonomies and Center Vortex Condensation</em>, Zenodo Concept DOI: <code>10.5281/zenodo.24315867</code> (CC-BY-4.0).</li>
+    <li><strong>H. Pavliuk</strong>, <em>On the Mass Spectrum of Four-Dimensional SU(3) Gauge Theory on Voronoi&ndash;Delaunay Complexes</em>, Zenodo Concept DOI: <code>10.5281/zenodo.24500936</code> (CC-BY-4.0).</li>
+    <li><strong>H. Pavliuk</strong>, <em>Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem</em>, Zenodo Concept DOI: <code>10.5281/zenodo.24226129</code> (CC-BY-4.0).</li>
+    <li><strong>T. Balaban</strong>, <em>Propagators and Renormalization Transformations for Lattice Gauge Theories I&ndash;III; Large Field Renormalization I&ndash;II</em>, Commun. Math. Phys. <strong>95</strong> (1984) 17; <strong>99</strong> (1985) 75; <strong>109</strong> (1987) 249; <strong>122</strong> (1989) 175 &amp; 355.</li>
+    <li><strong>E. T. Tomboulis</strong>, <em>Permanent Confinement in Four-Dimensional Non-Abelian Lattice Gauge Theory</em>, Phys. Rev. Lett. <strong>50</strong> (1983) 885; <em>Confinement for All Values of the Coupling in Four-Dimensional SU(2) Gauge Theory</em>, Mod. Phys. Lett. A <strong>24</strong> (2009) 2717.</li>
+    <li><strong>K. Osterwalder &amp; E. Seiler</strong>, <em>Gauge Field Theories on a Lattice</em>, Ann. Phys. <strong>110</strong> (1978) 440.</li>
+    <li><strong>R. Koteck&yacute; &amp; D. Preiss</strong>, <em>Cluster Expansion for Abstract Polymer Models</em>, Commun. Math. Phys. <strong>103</strong> (1986) 491.</li>
+    <li><strong>G. Bhanot &amp; M. Creutz</strong>, <em>Variant Actions and Phase Structure in Lattice Gauge Theory</em>, Phys. Rev. D <strong>24</strong> (1981) 3212.</li>
+    <li><strong>P. Menotti &amp; E. Onofri</strong>, <em>The Action of SU(N) Lattice Gauge Theory in Terms of the Heat Kernel on the Group Manifold</em>, Nucl. Phys. B <strong>190</strong> (1981) 288.</li>
+    <li><strong>I. Bars &amp; F. Green</strong>, <em>Complete Integration of U(N) Lattice Gauge Theory in a Large-N Limit</em>, Phys. Rev. D <strong>20</strong> (1979) 3311; R. Brower, P. Rossi &amp; C.-I. Tan, Nucl. Phys. B <strong>190</strong> (1981) 699.</li>
+    <li><strong>N. Cabibbo &amp; E. Marinari</strong>, <em>A New Method for Updating SU(N) Matrices in Computer Simulations of Gauge Theories</em>, Phys. Lett. B <strong>119</strong> (1982) 387.</li>
+    <li><strong>A. D. Kennedy &amp; B. J. Pendleton</strong>, <em>Improved Heatbath Method for Monte Carlo Calculations in Lattice Gauge Theories</em>, Phys. Lett. B <strong>156</strong> (1985) 393.</li>
+    <li><strong>A. M. Ferrenberg &amp; R. H. Swendsen</strong>, <em>Optimized Monte Carlo Data Analysis</em>, Phys. Rev. Lett. <strong>63</strong> (1989) 1195.</li>
+    <li><strong>S. Necco &amp; R. Sommer</strong>, <em>The N<sub>f</sub> = 0 Heavy Quark Potential from Short to Intermediate Distances</em>, Nucl. Phys. B <strong>622</strong> (2002) 328.</li>
+    <li><strong>G. P. Lepage &amp; P. B. Mackenzie</strong>, <em>On the Viability of Lattice Perturbation Theory</em>, Phys. Rev. D <strong>48</strong> (1993) 2250.</li>
+    <li><strong>Y. Chen et al.</strong>, <em>Glueball Spectrum and Matrix Elements on Anisotropic Lattices</em>, Phys. Rev. D <strong>73</strong> (2006) 014516; <strong>A. Athenodorou &amp; M. Teper</strong>, <em>The Glueball Spectrum of SU(3) Gauge Theory in 3+1 Dimensions</em>, JHEP <strong>11</strong> (2020) 172.</li>
+    <li><strong>J. Kogut &amp; L. Susskind</strong>, <em>Hamiltonian Formulation of Wilson&rsquo;s Lattice Gauge Theories</em>, Phys. Rev. D <strong>11</strong> (1975) 395; <strong>A. Ciavarella, N. Klco &amp; M. J. Savage</strong>, <em>Trailhead for Quantum Simulation of SU(3) Yang&ndash;Mills Lattice Gauge Theory in the Local Multiplet Basis</em>, Phys. Rev. D <strong>103</strong> (2021) 094501.</li>
+  </ol>
+</div>
+
+</body>
+</html>

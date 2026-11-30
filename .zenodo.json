@@ -1,0 +1,46 @@
+{
+  "title": "Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2]: Balaban Multiscale Matching, Tomboulis Character-Positive RG Flows, Complex-beta Fisher Zeros, and Spectral Mass Gap Bounds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "A rigorous, self-contained constructive analysis, deterministic four-engine computational verification, and live 156-qubit IBM Heron r2 superconducting quantum hardware execution of the intermediate crossover window beta in [5.4, 6.2] separating Balaban's ultraviolet multiscale renormalization group from the Osterwalder-Seiler / Kotecky-Preiss infrared cluster expansion in four-dimensional pure SU(3) Yang-Mills lattice gauge theory. The study establishes unconditional analytical theorems (exact 66-irrep SU(3) Weyl-character expansion, adjoint-endpoint avoidance, OS2 reflection-positive Tomboulis-Migdal-Kadanoff RG contraction and Z_3 center-vortex percolation, exact IR Kotecky-Preiss convergence radius, exact SymPy Hilbert-Schmidt Wilson identity, honest quantitative [NO-GO] for raw one-plaquette Peierls inside [5.4, 6.2] with L=2,3 super-cell scaling, Vitali-Cauchy Fisher-zero analyticity theorem, and two-sided spectral mass gap bounds strictly decoupled from gravity as G -> 0), complements them with live deterministic vectorized 4D SU(3) Cabibbo-Marinari heat-bath Monte Carlo on 4^4 and 6^4 lattices (finite-size non-divergence of C_V, unimodal Binder cumulant, Ferrenberg-Swendsen complex-beta Fisher zeros, and live fundamental-adjoint peak suppression), executes two verifiable batched SamplerV2 jobs on the 156-qubit IBM Quantum processor ibm_marrakesh (Job IDs dc6bg2inj2vs73dmir8g and dc6bj1lhdvas73bs7l70) measuring sign-problem-free 5-qubit TFD complex Fisher zeros (matching exact tau_I* = 1.180, mitigated RMS = 0.0457) and extreme thermal, coupling (beta = 1.0 to 38.97), and color-multiplet boundary states (RMS = 0.0195 to 0.0441) alongside a quantitative Five Whys root-cause audit and hardware-ready OpenQASM 3.0 export, and isolates cleanly the residual continuum pure-mathematics lemma for the a -> 0 idealization alongside its physical closure at a finite Planck-scale vacuum floor a = r_0 > 0.",
+  "creators": [
+    {
+      "name": "Pavliuk, Hryhorii",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0000-0899-3463"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "4D SU(3) Yang-Mills theory",
+    "Balaban multiscale renormalization group",
+    "Tomboulis character-positive RG flow",
+    "Kotecky-Preiss cluster expansion",
+    "Osterwalder-Schrader reflection positivity",
+    "Complex-beta Fisher zeros",
+    "Cabibbo-Marinari Monte Carlo",
+    "Kogut-Susskind quantum simulation",
+    "IBM Quantum Heron r2",
+    "OpenQASM 3.0",
+    "Spectral mass gap",
+    "Unified Phase Dynamics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24315867",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24500936",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24226129",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

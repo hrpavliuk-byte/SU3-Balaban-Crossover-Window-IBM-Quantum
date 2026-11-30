@@ -1,0 +1,14 @@
+# Internal local non-English researcher reference (never uploaded to international platforms)
+local_ru_reference/
+
+# Staging folder for flat GitHub/Zenodo uploads
+release_bundle/
+
+# Python cache & temporary build files
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+title: "Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2]: Balaban Multiscale Matching, Tomboulis Character-Positive RG Flows, Complex-beta Fisher Zeros, and Spectral Mass Gap Bounds"
+message: "If you use this study, analytical derivations, or deterministic 4D SU(3) verification engines, please cite it as below."
+type: software
+authors:
+  - family-names: "Pavliuk"
+    given-names: "Hryhorii"
+    orcid: "https://orcid.org/0009-0000-0899-3463"
+    affiliation: "Independent Researcher"
+version: "1.0.0"
+date-released: "2026-11-30"
+license: "CC-BY-4.0"
+doi: "10.5281/zenodo.24665738"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24665738"
+    description: "Permanent Zenodo Concept DOI (always resolves to the latest version)"
+repository-code: "https://github.com/hrpavliuk-byte/SU3-Balaban-Crossover-Window-IBM-Quantum"
+url: "https://hrpavliuk-byte.github.io/SU3-Balaban-Crossover-Window-IBM-Quantum/"
+keywords:
+  - "4D SU(3) Yang-Mills theory"
+  - "Balaban multiscale renormalization group"
+  - "Tomboulis character-positive RG flow"
+  - "Kotecky-Preiss cluster expansion"
+  - "Osterwalder-Schrader reflection positivity"
+  - "Complex-beta Fisher zeros"
+  - "Cabibbo-Marinari heat-bath Monte Carlo"
+  - "Kogut-Susskind quantum simulation"
+  - "IBM Quantum Heron r2"
+  - "OpenQASM 3.0"
+  - "Spectral mass gap"
+  - "Unified Phase Dynamics"
+preferred-citation:
+  type: article
+  title: "Constructive Analysis of the 4D SU(3) Yang-Mills Crossover Window beta in [5.4, 6.2]: Balaban Multiscale Matching, Tomboulis Character-Positive RG Flows, Complex-beta Fisher Zeros, and Spectral Mass Gap Bounds"
+  authors:
+    - family-names: "Pavliuk"
+      given-names: "Hryhorii"
+      orcid: "https://orcid.org/0009-0000-0899-3463"
+      affiliation: "Independent Researcher"
+  year: 2026
+  version: "1.0.0"
+  license: "CC-BY-4.0"
+  doi: "10.5281/zenodo.24665738"
+  url: "https://doi.org/10.5281/zenodo.24665738"
+  publisher:
+    name: "Zenodo"
+references:
+  - type: article
+    title: "Constructive Loop-Space Measure and Non-Perturbative Spectral Mass Gap for 4D SU(3) Yang-Mills Theory on R^4: An Analytical Approach via Feynman Path Holonomies and Center Vortex Condensation"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+    doi: "10.5281/zenodo.24315867"
+  - type: article
+    title: "On the Mass Spectrum of Four-Dimensional SU(3) Gauge Theory on Voronoi-Delaunay Complexes"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+    doi: "10.5281/zenodo.24500936"
+  - type: book
+    title: "Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+    doi: "10.5281/zenodo.24226129"
