@@ -14,8 +14,8 @@
 - **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`)
 - **Primary Publication PDF:** [`paper/SU3_Balaban_Crossover_Lemma_EN.pdf`](paper/SU3_Balaban_Crossover_Lemma_EN.pdf) (`16 pp.`, `23` equations, `6` figures; `sha256[:16] = e698993741ea9413`)
 - **Companion Constructive Works (Permanent Concept DOIs):**
-  - *Constructive Loop-Space Measure and Non-Perturbative Spectral Mass Gap for 4D $`SU(3)`$ Yang–Mills Theory on $`\mathbb{R}^4`$*: [10.5281/zenodo.24315867](https://doi.org/10.5281/zenodo.24315867)
-  - *On the Mass Spectrum of Four-Dimensional $`SU(3)`$ Gauge Theory on Voronoi–Delaunay Complexes*: [10.5281/zenodo.24500936](https://doi.org/10.5281/zenodo.24500936)
+  - *Constructive Loop-Space Measure and Non-Perturbative Spectral Mass Gap for 4D SU(3) Yang–Mills Theory on ℝ⁴*: [10.5281/zenodo.24315867](https://doi.org/10.5281/zenodo.24315867)
+  - *On the Mass Spectrum of Four-Dimensional SU(3) Gauge Theory on Voronoi–Delaunay Complexes*: [10.5281/zenodo.24500936](https://doi.org/10.5281/zenodo.24500936)
   - *Unified Phase Dynamics of Feynman Path Contours (Core Monograph)*: [10.5281/zenodo.24226129](https://doi.org/10.5281/zenodo.24226129)
 
 ---
@@ -32,7 +32,7 @@ Every result is explicitly classified into `[THEOREM]`, `[DERIVED]`, `[NO-GO]`, 
 | Adjoint-endpoint avoidance ($`r_{8/3} = a_8 / a_3^{9/4}`$ at $`\beta=5.6`$) | `[THEOREM]` | Wilson `1.1504` vs. Neg-Adj `1.1011` vs. HK `1.0000` | Engine 1 |
 | 66-irrep Tomboulis–MK RG contraction & $`\mathbb{Z}_3`$ percolation | `[THEOREM]` | OS2 > 0 every step; strictly monotonic through `[5.4, 6.2]`; $`F_v \to`$ `3.9e-06` (W), `2.4e-09` (HK) | Engine 1 |
 | Exact 4D closed-surface IR Kotecký–Preiss convergence radius | `[THEOREM]` | $`u_{\mathrm{crit}} = 0.07668`$, $`\beta_{\mathrm{KP}}(\mathrm{W}) = 1.252`$, $`\sigma a^2 \ge 2.568`$ | Engine 2 |
-| Exact $`SU(3)`$ Hilbert–Schmidt Wilson identity | `[THEOREM]` | $`S_W(U) \equiv (\beta/6)|U-I|_{\mathrm{HS}}^2`$ (`SymPy` residual = `0`) | Engine 2 |
+| Exact $`SU(3)`$ Hilbert–Schmidt Wilson identity | `[THEOREM]` | $`S_W(U) \equiv (\beta/6)\lvert U-I\rvert_{\mathrm{HS}}^2`$ (`SymPy` residual = `0`) | Engine 2 |
 | Raw 1-plaquette Balaban Peierls inside $`[5.4, 6.2]`$ | `[NO-GO]` | Requires $`\beta > 34.34`$ (`6.13x` deficit at $`\beta = 5.6`$) | Engine 2 |
 | $`L=2, 3`$ super-cell Peierls & physical floor $`a = r_0 > 0`$ closure | `[DERIVED]` | $`\beta_2 = 8.59`$, $`\beta_3 = 3.82`$; VCWG floor $`\beta(r_0) = 38.97 > \beta_1`$ | Engine 2 |
 | Vitali–Cauchy Fisher-zero reduction & two-sided mass gap ($`G \to 0`$) | `[THEOREM]` | $`\Delta_{0^{++}} \le 2\sqrt{\pi}\sqrt{\sigma} = 1.560\text{–}1.687`$ GeV; $`\partial\Delta/\partial G_N \equiv 0`$ | Engine 2 |
