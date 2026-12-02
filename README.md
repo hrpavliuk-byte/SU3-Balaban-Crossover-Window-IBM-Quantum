@@ -16,7 +16,7 @@
 - **Companion Constructive Works (Permanent Concept DOIs):**
   - *Constructive Loop-Space Measure and Non-Perturbative Spectral Mass Gap for 4D SU(3) Yang–Mills Theory on ℝ⁴*: [10.5281/zenodo.24315867](https://doi.org/10.5281/zenodo.24315867)
   - *On the Mass Spectrum of Four-Dimensional SU(3) Gauge Theory on Voronoi–Delaunay Complexes*: [10.5281/zenodo.24500936](https://doi.org/10.5281/zenodo.24500936)
-  - *Unified Phase Dynamics of Feynman Path Contours (Core Monograph)*: [10.5281/zenodo.24226129](https://doi.org/10.5281/zenodo.24226129)
+  - *Unified Phase Dynamics of Feynman Path Contours (Living Monograph, Second Edition)*: [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
 
 ---
 
